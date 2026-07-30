@@ -1,0 +1,88 @@
+# ResumeIQ
+
+ResumeIQ is an AI-powered resume screener. It compares an uploaded resume
+against a pasted job description and produces a match score breakdown —
+overall match, skills match, experience match, and keyword match — along
+with a list of missing skills/keywords the candidate should address.
+
+## How it works
+
+1. **Parsing** (`src/parser.py`) — extracts plain text from an uploaded
+   resume. Supports PDF (via [PyMuPDF](https://pymupdf.readthedocs.io/))
+   and plain `.txt` files.
+2. **Extraction** (`src/extractor.py`) — uses spaCy's `en_core_web_sm`
+   model to pull skills, years of experience, education level, and
+   general keywords out of both the resume and the job description.
+3. **Scoring** (`src/scorer.py`) — compares the extracted features and
+   produces:
+   - Overall match score (0–100)
+   - Skills match score
+   - Experience match score
+   - Keyword match score
+   - A list of missing skills/keywords
+4. **Web interface** (`app/app.py`) — a Flask app where users paste a job
+   description, upload a resume, and view the results.
+
+## Project structure
+
+```
+ResumeIQ/
+├── app/
+│   ├── app.py              # Flask routes (/  and  /analyze)
+│   ├── static/              # CSS/JS assets
+│   └── templates/
+│       ├── index.html       # Upload form
+│       └── results.html     # Score breakdown + gaps
+├── data/                    # Sample resumes and job descriptions
+├── models/                  # Saved models (if any are added later)
+├── src/
+│   ├── extractor.py         # spaCy-based feature extraction
+│   ├── parser.py             # PDF/txt resume parsing
+│   └── scorer.py             # Match scoring logic
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+1. Create and activate a virtual environment:
+
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Download the spaCy language model:
+
+   ```bash
+   python -m spacy download en_core_web_sm
+   ```
+
+## Running the app
+
+From the project root:
+
+```bash
+python app/app.py
+```
+
+Then open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
+
+1. Paste a job description into the text area.
+2. Upload a resume (`.pdf` or `.txt`).
+3. Click **Analyze Match** to view the score breakdown and missing
+   skills/keywords.
+
+## Notes
+
+- The skills vocabulary used for matching lives in
+  `src/extractor.py` (`SKILLS_VOCAB`) — extend it to cover more
+  domains/roles as needed.
+- Scoring weights (skills, keywords, experience, education) can be tuned
+  in `src/scorer.py`.

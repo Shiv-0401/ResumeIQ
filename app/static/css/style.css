@@ -1,0 +1,350 @@
+:root {
+    --riq-accent: #7c5cff;
+    --riq-accent-soft: rgba(124, 92, 255, 0.15);
+}
+
+body {
+    background-color: #0f1117;
+    background-image: radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.10), transparent 40%);
+    background-attachment: fixed;
+    transition: background-color 0.2s ease;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #7c5cff, #38bdf8);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.hero {
+    padding: 5rem 0 3rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff, #b9b3ff 60%, #7c5cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero .lead {
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card {
+    background-color: #161923;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.card.hero-card {
+    border-color: rgba(124, 92, 255, 0.35);
+    box-shadow: 0 20px 60px rgba(124, 92, 255, 0.12);
+}
+
+.score-ring {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.progress {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+}
+
+.progress-bar {
+    border-radius: 999px;
+}
+
+.badge-gap {
+    background-color: var(--riq-accent-soft);
+    color: #cabfff;
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    font-weight: 500;
+}
+
+.gap-list li {
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.65rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 0.5rem;
+}
+
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    color: inherit;
+}
+
+.history-row {
+    cursor: pointer;
+}
+
+.history-row:hover {
+    background-color: rgba(124, 92, 255, 0.08) !important;
+}
+
+.text-score-strong { color: #3ddc84 !important; }
+.text-score-partial { color: #ffc857 !important; }
+.text-score-weak { color: #ff6b6b !important; }
+
+.bg-score-strong { background-color: #3ddc84 !important; }
+.bg-score-partial { background-color: #ffc857 !important; }
+.bg-score-weak { background-color: #ff6b6b !important; }
+
+/* --- Score gauge ---------------------------------------------------- */
+
+.score-gauge-wrap {
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+.score-gauge {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+#gauge-needle {
+    transition: transform 1.4s cubic-bezier(.22, 1.4, .36, 1);
+    transform-origin: 100px 100px;
+}
+
+/* --- Keyword heatmap -------------------------------------------------- */
+
+.keyword-heatmap {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    max-height: 24rem;
+    overflow-y: auto;
+    padding: 1rem 1.1rem;
+    border-radius: 0.65rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.keyword-heatmap mark.jd-hit {
+    background-color: rgba(61, 220, 132, 0.28);
+    color: #d8ffe9;
+    border-radius: 0.25rem;
+    padding: 0 0.15rem;
+}
+
+.keyword-heatmap mark.jd-miss {
+    background-color: rgba(255, 107, 107, 0.28);
+    color: #ffe1e1;
+    border-radius: 0.25rem;
+    padding: 0 0.15rem;
+}
+
+.heatmap-legend .legend-swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 0.2rem;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+}
+
+.legend-swatch.legend-hit { background-color: #3ddc84; }
+.legend-swatch.legend-miss { background-color: #ff6b6b; }
+
+/* --- Drag & drop upload ------------------------------------------------ */
+
+.upload-dropzone {
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 0.85rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.02);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus-visible {
+    border-color: var(--riq-accent);
+    background-color: var(--riq-accent-soft);
+    outline: none;
+}
+
+.upload-dropzone.dragover {
+    border-color: var(--riq-accent);
+    background-color: var(--riq-accent-soft);
+}
+
+.upload-dropzone .upload-icon {
+    font-size: 1.75rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Loading overlay ---------------------------------------------------- */
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background-color: rgba(10, 11, 16, 0.85);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    text-align: center;
+}
+
+.loading-overlay.d-none {
+    display: none;
+}
+
+/* --- Light theme overrides ---------------------------------------------- */
+
+:root[data-bs-theme="light"] body {
+    background-color: #f4f5fb;
+    background-image: radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.10), transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.08), transparent 40%);
+}
+
+:root[data-bs-theme="light"] .hero h1 {
+    background: linear-gradient(135deg, #2b2160, #6c4fe0 60%, #7c5cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+:root[data-bs-theme="light"] .card {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+:root[data-bs-theme="light"] .card.hero-card {
+    border-color: rgba(124, 92, 255, 0.3);
+    box-shadow: 0 20px 50px rgba(124, 92, 255, 0.08);
+}
+
+:root[data-bs-theme="light"] .progress {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+:root[data-bs-theme="light"] .badge-gap {
+    background-color: rgba(124, 92, 255, 0.1);
+    color: #4b3aa8;
+    border-color: rgba(124, 92, 255, 0.3);
+}
+
+:root[data-bs-theme="light"] .gap-list li {
+    background-color: rgba(0, 0, 0, 0.025);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+:root[data-bs-theme="light"] .history-row:hover {
+    background-color: rgba(124, 92, 255, 0.08) !important;
+}
+
+:root[data-bs-theme="light"] .keyword-heatmap {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+:root[data-bs-theme="light"] .keyword-heatmap mark.jd-hit {
+    background-color: rgba(61, 220, 132, 0.28);
+    color: #0d5c33;
+}
+
+:root[data-bs-theme="light"] .keyword-heatmap mark.jd-miss {
+    background-color: rgba(255, 107, 107, 0.28);
+    color: #7a1414;
+}
+
+:root[data-bs-theme="light"] .upload-dropzone {
+    border-color: rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.015);
+}
+
+:root[data-bs-theme="light"] .loading-overlay {
+    background-color: rgba(244, 245, 251, 0.9);
+    color: #14162a;
+}
+
+/* --- Requirement list (JD summary) --------------------------------------- */
+
+.requirement-list {
+    padding-left: 1.25rem;
+}
+
+.requirement-list li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+/* --- Resource links (skill gap roadmap) ---------------------------------- */
+
+.resource-link {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: var(--riq-accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resource-link:hover {
+    text-decoration: underline;
+}
+
+:root[data-bs-theme="light"] .resource-link {
+    color: #5a3fd6;
+}
+
+/* --- Interview questions --------------------------------------------------- */
+
+.interview-question:last-child {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* --- Version tracker --------------------------------------------------------- */
+
+.version-banner {
+    background-color: var(--riq-accent-soft);
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    color: inherit;
+}
+
+.best-version-row {
+    background-color: rgba(61, 220, 132, 0.1) !important;
+}
+
+:root[data-bs-theme="light"] .version-banner {
+    background-color: rgba(124, 92, 255, 0.08);
+    border-color: rgba(124, 92, 255, 0.3);
+    color: #2b2160;
+}
+
+/* --- Cover letter output ------------------------------------------------------ */
+
+.cover-letter-output {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    resize: vertical;
+}

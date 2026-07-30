@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}ResumeIQ — History{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold">Analysis History</h1>
+        <p class="text-muted">
+            Every resume match you've run, most recent first. Re-analyzing the same job
+            description groups the runs together so you can compare versions.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            {% if groups %}
+            {% for group in groups %}
+            <div class="card shadow-sm mb-3" id="jd-{{ group.job_description_hash }}">
+                <div class="card-body p-0">
+                    {% if group.is_multi %}
+                    <div class="p-3 pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="badge badge-gap">{{ group.versions|length }} versions compared</span>
+                        {% if group.explanation %}
+                        <span class="text-muted small">{{ group.explanation }}</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    {% if group.is_multi %}<th class="ps-4">Version</th>{% endif %}
+                                    <th class="{% if not group.is_multi %}ps-4{% endif %}">Date</th>
+                                    <th>Resume</th>
+                                    <th class="text-end pe-4">Overall Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in group.versions %}
+                                <tr
+                                    class="history-row {% if group.is_multi and row.id == group.best_id %}best-version-row{% endif %}"
+                                    onclick="window.location='/history/{{ row.id }}'"
+                                >
+                                    {% if group.is_multi %}
+                                    <td class="ps-4">
+                                        v{{ row.version }}
+                                        {% if row.id == group.best_id %}
+                                        <span class="badge bg-score-strong text-dark ms-1">Best</span>
+                                        {% endif %}
+                                    </td>
+                                    {% endif %}
+                                    <td class="{% if not group.is_multi %}ps-4{% endif %} text-muted">
+                                        {{ row.created_at }}
+                                    </td>
+                                    <td>{{ row.resume_filename }}</td>
+                                    <td class="text-end pe-4 fw-semibold
+                                        {% if row.overall_score >= 75 %}text-score-strong
+                                        {% elif row.overall_score >= 50 %}text-score-partial
+                                        {% else %}text-score-weak{% endif %}">
+                                        {{ row.overall_score }}%
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="text-center text-muted py-5">
+                        No analyses yet. <a href="/">Run your first one</a>.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}ResumeIQ — Know exactly how your resume stacks up{% endblock %}
+
+{% block content %}
+<div class="hero text-center">
+    <div class="container">
+        <span class="badge rounded-pill text-bg-secondary mb-3 px-3 py-2">AI-powered resume screening</span>
+        <h1>Know exactly how your resume stacks up</h1>
+        <p class="lead text-muted fs-5">
+            Paste a job description, upload your resume, and get a precise match score
+            with a line-by-line plan for what to fix &mdash; in seconds.
+        </p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="card hero-card shadow-lg">
+                <div class="card-body p-4 p-md-5">
+                    <form id="analyze-form" action="/analyze" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="job_description" class="form-label fw-semibold">
+                                Job Description
+                            </label>
+                            <textarea
+                                class="form-control"
+                                id="job_description"
+                                name="job_description"
+                                rows="10"
+                                placeholder="Paste the full job description here..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                Resume (PDF or TXT)
+                            </label>
+                            <div
+                                id="upload-dropzone"
+                                class="upload-dropzone"
+                                tabindex="0"
+                                role="button"
+                                aria-label="Upload resume by clicking or dragging a file here"
+                            >
+                                <div id="upload-dropzone-content">
+                                    <div class="upload-icon">&#8593;</div>
+                                    <p class="mb-1 fw-semibold">Drag &amp; drop your resume here</p>
+                                    <p class="text-muted small mb-0">or click to browse (.pdf, .txt)</p>
+                                </div>
+                                <input
+                                    class="visually-hidden"
+                                    type="file"
+                                    id="resume"
+                                    name="resume"
+                                    accept=".pdf,.txt"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold">
+                                Analyze Match
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row text-center text-muted small mt-4 g-3">
+                <div class="col-4">
+                    <div class="fw-semibold text-body">Score breakdown</div>
+                    Skills, experience, keywords &amp; education
+                </div>
+                <div class="col-4">
+                    <div class="fw-semibold text-body">What to change</div>
+                    Section-by-section, precise fixes
+                </div>
+                <div class="col-4">
+                    <div class="fw-semibold text-body">History</div>
+                    Every run saved &amp; searchable
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay d-none" role="status" aria-live="polite">
+    <div class="spinner-border" style="width: 3rem; height: 3rem; color: inherit;" aria-hidden="true"></div>
+    <div class="fs-5 fw-semibold">Analyzing your resume&hellip;</div>
+    <div class="text-muted small">Extracting skills, scoring the match, and building your gap analysis.</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}
