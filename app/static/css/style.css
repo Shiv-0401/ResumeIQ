@@ -322,6 +322,57 @@ body {
     padding-bottom: 0 !important;
 }
 
+.interview-answer {
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.65rem;
+    background-color: rgba(124, 92, 255, 0.06);
+    border: 1px solid rgba(124, 92, 255, 0.18);
+    line-height: 1.5;
+}
+
+.interview-answer-label {
+    font-weight: 600;
+    color: var(--riq-accent);
+    margin-right: 0.25rem;
+}
+
+:root[data-bs-theme="light"] .interview-answer {
+    background-color: rgba(124, 92, 255, 0.05);
+    border-color: rgba(124, 92, 255, 0.15);
+}
+
+:root[data-bs-theme="light"] .interview-answer-label {
+    color: #5a3fd6;
+}
+
+/* --- History: collapsible role groups --------------------------------------- */
+
+.history-group-card {
+    overflow: hidden;
+}
+
+.history-group-toggle {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: inherit;
+}
+
+.history-group-toggle:hover,
+.history-group-toggle:focus {
+    background-color: rgba(124, 92, 255, 0.06);
+    color: inherit;
+}
+
+.history-group-caret {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.history-group-toggle[aria-expanded="true"] .history-group-caret {
+    transform: rotate(180deg);
+}
+
 /* --- Version tracker --------------------------------------------------------- */
 
 .version-banner {
@@ -347,4 +398,106 @@ body {
     font-size: 0.85rem;
     line-height: 1.6;
     resize: vertical;
+}
+
+/* --- Results header + pending role confirmation ------------------------------ */
+
+.results-for-line {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.pending-field-placeholder {
+    font-style: italic;
+    color: #ffc857;
+}
+
+.pending-role-card {
+    border-color: rgba(255, 200, 87, 0.4);
+    box-shadow: 0 10px 30px rgba(255, 200, 87, 0.08);
+}
+
+:root[data-bs-theme="light"] .pending-field-placeholder {
+    color: #97690a;
+}
+
+:root[data-bs-theme="light"] .pending-role-card {
+    border-color: rgba(255, 200, 87, 0.5);
+    box-shadow: 0 10px 24px rgba(255, 200, 87, 0.12);
+}
+
+/* --- History: inline editing (company / job title) --------------------------- */
+
+.editable-cell {
+    position: relative;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.editable-display.needs-attention {
+    display: inline-block;
+    background-color: rgba(255, 200, 87, 0.18);
+    border: 1px solid rgba(255, 200, 87, 0.45);
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.4rem;
+    color: #ffc857;
+    font-style: italic;
+}
+
+.edit-icon-btn {
+    background: none;
+    border: none;
+    padding: 0 0.35rem;
+    margin-left: 0.15rem;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--riq-accent);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.editable-cell:hover .edit-icon-btn,
+.editable-cell:focus-within .edit-icon-btn {
+    opacity: 1;
+}
+
+.editable-cell.is-editing .edit-icon-btn {
+    visibility: hidden;
+}
+
+.editable-cell.is-editing .editable-display {
+    display: none;
+}
+
+.editable-input {
+    display: inline-block;
+    width: 11rem;
+    max-width: 100%;
+}
+
+.save-checkmark {
+    display: inline-block;
+    margin-left: 0.35rem;
+    color: #3ddc84;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.save-checkmark.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.editable-cell.edit-error .editable-input {
+    border-color: #ff6b6b !important;
+    box-shadow: 0 0 0 0.15rem rgba(255, 107, 107, 0.25);
+}
+
+:root[data-bs-theme="light"] .editable-display.needs-attention {
+    background-color: rgba(255, 200, 87, 0.22);
+    border-color: rgba(255, 200, 87, 0.55);
+    color: #7a5300;
 }

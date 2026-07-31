@@ -7,8 +7,8 @@
     <div class="text-center mb-4">
         <h1 class="fw-bold">Analysis History</h1>
         <p class="text-muted">
-            Every resume match you've run, most recent first. Re-analyzing the same job
-            description groups the runs together so you can compare versions.
+            Every resume match you've run, grouped by company and job title so you can
+            compare resume versions for the same role side by side.
         </p>
     </div>
 
@@ -16,54 +16,103 @@
         <div class="col-lg-9">
             {% if groups %}
             {% for group in groups %}
-            <div class="card shadow-sm mb-3" id="jd-{{ group.job_description_hash }}">
-                <div class="card-body p-0">
-                    {% if group.is_multi %}
-                    <div class="p-3 pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <span class="badge badge-gap">{{ group.versions|length }} versions compared</span>
-                        {% if group.explanation %}
-                        <span class="text-muted small">{{ group.explanation }}</span>
+            <div class="card shadow-sm mb-3 history-group-card" id="role-{{ group.role_key }}">
+                <button
+                    class="btn history-group-toggle w-100 text-start d-flex justify-content-between align-items-center p-3"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapse-{{ group.role_key }}"
+                    aria-expanded="{{ 'true' if group.is_multi else 'false' }}"
+                    aria-controls="collapse-{{ group.role_key }}"
+                >
+                    <span class="fw-semibold">{{ group.company }} &mdash; {{ group.job_title }}</span>
+                    <span class="d-flex align-items-center gap-2">
+                        {% if group.is_multi %}
+                        <span class="badge badge-gap">{{ group.versions|length }} versions</span>
+                        {% else %}
+                        <span class="text-muted small">{{ group.versions[0].overall_score }}%</span>
                         {% endif %}
-                    </div>
-                    {% endif %}
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    {% if group.is_multi %}<th class="ps-4">Version</th>{% endif %}
-                                    <th class="{% if not group.is_multi %}ps-4{% endif %}">Date</th>
-                                    <th>Resume</th>
-                                    <th class="text-end pe-4">Overall Score</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for row in group.versions %}
-                                <tr
-                                    class="history-row {% if group.is_multi and row.id == group.best_id %}best-version-row{% endif %}"
-                                    onclick="window.location='/history/{{ row.id }}'"
-                                >
-                                    {% if group.is_multi %}
-                                    <td class="ps-4">
-                                        v{{ row.version }}
-                                        {% if row.id == group.best_id %}
-                                        <span class="badge bg-score-strong text-dark ms-1">Best</span>
+                        <span class="history-group-caret" aria-hidden="true">&#9662;</span>
+                    </span>
+                </button>
+                <div class="collapse {{ 'show' if group.is_multi else '' }}" id="collapse-{{ group.role_key }}">
+                    <div class="card-body p-0 border-top border-secondary-subtle">
+                        {% if group.explanation %}
+                        <div class="p-3 pb-2 text-muted small">{{ group.explanation }}</div>
+                        {% endif %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        {% if group.is_multi %}<th class="ps-4">Version</th>{% endif %}
+                                        <th class="{% if not group.is_multi %}ps-4{% endif %}">Company</th>
+                                        <th>Job Title</th>
+                                        <th>Date</th>
+                                        <th>Resume</th>
+                                        <th class="text-end pe-4">Overall Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in group.versions %}
+                                    <tr
+                                        class="history-row {% if group.is_multi and row.id == group.best_id %}best-version-row{% endif %}"
+                                        onclick="window.location='/history/{{ row.id }}'"
+                                    >
+                                        {% if group.is_multi %}
+                                        <td class="ps-4">
+                                            v{{ row.version }}
+                                            {% if row.id == group.best_id %}
+                                            <span class="badge bg-score-strong text-dark ms-1">Best</span>
+                                            {% endif %}
+                                        </td>
                                         {% endif %}
-                                    </td>
-                                    {% endif %}
-                                    <td class="{% if not group.is_multi %}ps-4{% endif %} text-muted">
-                                        {{ row.created_at }}
-                                    </td>
-                                    <td>{{ row.resume_filename }}</td>
-                                    <td class="text-end pe-4 fw-semibold
-                                        {% if row.overall_score >= 75 %}text-score-strong
-                                        {% elif row.overall_score >= 50 %}text-score-partial
-                                        {% else %}text-score-weak{% endif %}">
-                                        {{ row.overall_score }}%
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
+                                        <td
+                                            class="{% if not group.is_multi %}ps-4{% endif %} editable-cell"
+                                            data-analysis-id="{{ row.id }}"
+                                            data-field="company"
+                                        >
+                                            <span class="editable-display {% if row.company in ('', 'Unknown Company') %}needs-attention{% endif %}">
+                                                {{ row.company or 'Unknown Company' }}
+                                            </span>
+                                            <button
+                                                type="button"
+                                                class="edit-icon-btn"
+                                                aria-label="Edit company"
+                                                title="Edit company"
+                                            >&#9998;</button>
+                                            <span class="save-checkmark" aria-hidden="true">&#10003;</span>
+                                        </td>
+                                        <td
+                                            class="editable-cell"
+                                            data-analysis-id="{{ row.id }}"
+                                            data-field="job_title"
+                                        >
+                                            <span class="editable-display {% if row.job_title in ('', 'Unknown Role') %}needs-attention{% endif %}">
+                                                {{ row.job_title or 'Unknown Role' }}
+                                            </span>
+                                            <button
+                                                type="button"
+                                                class="edit-icon-btn"
+                                                aria-label="Edit job title"
+                                                title="Edit job title"
+                                            >&#9998;</button>
+                                            <span class="save-checkmark" aria-hidden="true">&#10003;</span>
+                                        </td>
+                                        <td class="text-muted">
+                                            {{ row.created_at }}
+                                        </td>
+                                        <td>{{ row.resume_filename }}</td>
+                                        <td class="text-end pe-4 fw-semibold
+                                            {% if row.overall_score >= 75 %}text-score-strong
+                                            {% elif row.overall_score >= 50 %}text-score-partial
+                                            {% else %}text-score-weak{% endif %}">
+                                            {{ row.overall_score }}%
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -80,4 +129,8 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history-edit.js') }}"></script>
 {% endblock %}

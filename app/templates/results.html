@@ -6,7 +6,13 @@
 <div class="container py-5">
     <div class="text-center mb-4">
         <h1 class="fw-bold">Match Report</h1>
-        <p class="text-muted">
+        <p class="results-for-line mb-1">
+            Results for:
+            {% if job_title %}{{ job_title }}{% else %}<span class="pending-field-placeholder">Job Title</span>{% endif %}
+            at
+            {% if company %}{{ company }}{% else %}<span class="pending-field-placeholder">Company</span>{% endif %}
+        </p>
+        <p class="text-muted mb-0">
             For <strong>{{ resume_filename }}</strong>
             {% if from_history and created_at %}
             <span class="text-muted small">&middot; analyzed {{ created_at }} UTC</span>
@@ -17,12 +23,82 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
 
+            {% if pending_fields %}
+            <div class="card shadow-sm mb-4 pending-role-card">
+                <div class="card-body p-4">
+                    <h5 class="fw-semibold mb-1">
+                        Almost done &mdash; confirm the
+                        {% if 'company' in pending_fields and 'job_title' in pending_fields %}
+                        company and job title
+                        {% elif 'company' in pending_fields %}
+                        company
+                        {% else %}
+                        job title
+                        {% endif %}
+                    </h5>
+                    <p class="text-muted small mb-3">
+                        We couldn't confidently detect the
+                        {% if 'company' in pending_fields and 'job_title' in pending_fields %}
+                        company name or job title
+                        {% elif 'company' in pending_fields %}
+                        company name
+                        {% else %}
+                        job title
+                        {% endif %}
+                        from this job description. This analysis won't be saved to your history until it's confirmed.
+                    </p>
+                    <form action="/analyze/confirm-role" method="post" class="row g-3 align-items-end">
+                        <textarea class="d-none" name="resume_text">{{ resume_text }}</textarea>
+                        <textarea class="d-none" name="job_description">{{ job_description }}</textarea>
+                        <input type="hidden" name="resume_filename" value="{{ resume_filename }}">
+                        {% if also_cover_letter %}<input type="hidden" name="generate_cover_letter" value="on">{% endif %}
+
+                        {% if company %}
+                        <input type="hidden" name="company" value="{{ company }}">
+                        {% else %}
+                        <div class="col-sm-6">
+                            <label for="confirm_company" class="form-label fw-semibold small">Company</label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="confirm_company"
+                                name="company"
+                                placeholder="e.g. Google"
+                                required
+                            >
+                        </div>
+                        {% endif %}
+
+                        {% if job_title %}
+                        <input type="hidden" name="job_title" value="{{ job_title }}">
+                        {% else %}
+                        <div class="col-sm-6">
+                            <label for="confirm_job_title" class="form-label fw-semibold small">Job Title</label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="confirm_job_title"
+                                name="job_title"
+                                placeholder="e.g. Data Science Intern"
+                                required
+                            >
+                        </div>
+                        {% endif %}
+
+                        <div class="col-sm-3 col-12">
+                            <button type="submit" class="btn btn-primary w-100">Save to History</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+
             {% if version_count and version_count > 1 %}
             <div class="alert version-banner d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4" role="alert">
                 <div>
-                    <strong>Version {{ version }} of {{ version_count }}</strong> for this job description.
+                    <strong>Version {{ version }} of {{ version_count }}</strong> for {{ job_title }} at {{ company }}.
                 </div>
-                <a href="/history#jd-{{ job_description_hash }}" class="btn btn-sm btn-outline-secondary">
+                <a href="/history#role-{{ role_key }}" class="btn btn-sm btn-outline-secondary">
                     Compare Versions
                 </a>
             </div>
@@ -249,6 +325,10 @@
                     {% for iq in interview_questions %}
                     <div class="interview-question mb-3 pb-3 border-bottom border-secondary-subtle">
                         <div class="fw-semibold mb-2">{{ loop.index }}. {{ iq.question }}</div>
+                        <div class="interview-answer small mb-2">
+                            <span class="interview-answer-label">Suggested answer:</span>
+                            {{ iq.answer }}
+                        </div>
                         <ul class="text-muted small mb-0 ps-3">
                             {% for point in iq.talking_points %}
                             <li>{{ point }}</li>
@@ -258,6 +338,30 @@
                     {% endfor %}
                 </div>
             </div>
+
+            {% if cover_letter %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h4 class="fw-semibold mb-1">Your Cover Letter</h4>
+                            <p class="text-muted small mb-0">
+                                Generated automatically from this resume and job description.
+                            </p>
+                        </div>
+                        <button type="button" id="copy-letter-btn" class="btn btn-sm btn-outline-secondary">
+                            Copy to Clipboard
+                        </button>
+                    </div>
+                    <textarea
+                        id="cover-letter-text"
+                        class="form-control cover-letter-output"
+                        rows="16"
+                        readonly
+                    >{{ cover_letter }}</textarea>
+                </div>
+            </div>
+            {% endif %}
 
             <div class="d-flex gap-2 flex-wrap">
                 <a href="/" class="btn btn-outline-secondary flex-fill">Analyze Another Resume</a>
@@ -271,6 +375,9 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/gauge.js') }}"></script>
+{% if cover_letter %}
+<script src="{{ url_for('static', filename='js/cover-letter.js') }}"></script>
+{% endif %}
 {% if results.overall_score >= 75 %}
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>

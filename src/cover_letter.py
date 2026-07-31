@@ -80,10 +80,20 @@ def _highlight_sentence(highlight):
     )
 
 
-def generate_cover_letter(resume_text, job_description, resume_features, jd_features, resume_filename):
-    """Build a full cover letter as plain text, ready to copy and paste."""
-    company = extract_company_name(job_description) or "your company"
-    role = extract_role_title(job_description) or "this position"
+def generate_cover_letter(
+    resume_text, job_description, resume_features, jd_features, resume_filename,
+    company=None, job_title=None,
+):
+    """
+    Build a full cover letter as plain text, ready to copy and paste.
+
+    `company`/`job_title` are used verbatim when given (the main analyze
+    flow collects them as required fields). The standalone /cover-letter
+    page doesn't collect them, so it falls back to best-effort guesses
+    parsed out of the job description text.
+    """
+    company = company or extract_company_name(job_description) or "your company"
+    role = job_title or extract_role_title(job_description) or "this position"
     candidate_name = _guess_candidate_name(resume_text) or "[Your Name]"
 
     matched_skills = sorted(set(resume_features["skills"]) & set(jd_features["skills"]))

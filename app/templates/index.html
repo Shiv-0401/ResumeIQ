@@ -38,6 +38,10 @@
                                 placeholder="Paste the full job description here..."
                                 required
                             ></textarea>
+                            <p class="form-text mb-0">
+                                We'll automatically detect the company name and job title from this text.
+                                If we can't confidently find one, we'll ask you to confirm it on the results page.
+                            </p>
                         </div>
 
                         <div class="mb-4">
@@ -65,6 +69,18 @@
                                     required
                                 >
                             </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="generate_cover_letter"
+                                name="generate_cover_letter"
+                            >
+                            <label class="form-check-label" for="generate_cover_letter">
+                                Also generate a cover letter after analysis
+                            </label>
                         </div>
 
                         <div class="d-grid">
