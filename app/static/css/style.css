@@ -264,10 +264,6 @@ a {
     box-shadow: 0 0 0 0.2rem rgba(var(--ink-rgb), 0.2);
 }
 
-.form-text {
-    color: var(--bs-secondary-color);
-}
-
 .form-check-input {
     border: 1.5px solid currentColor;
     background-color: var(--desk-text);
