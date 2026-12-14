@@ -839,3 +839,32 @@ mark.jd-miss {
 .heatmap-legend {
     color: var(--muted);
 }
+
+/* --- Cover letter: a typed letter on paper ------------------------------- */
+
+.cover-letter-output {
+    display: block;
+    width: 100%;
+    min-height: 32rem;
+    field-sizing: content;
+    padding: 4rem 4.5rem;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--ink);
+    resize: none;
+    overflow: hidden;
+}
+
+.cover-letter-output:focus {
+    outline: none;
+    border-color: var(--muted);
+}
+
+@media (max-width: 575.98px) {
+    .cover-letter-output {
+        padding: 2rem 1.4rem;
+        font-size: 0.9rem;
+        overflow: auto;
+    }
+}
