@@ -1,12 +1,14 @@
 {% extends "base.html" %}
+{% from "_marks.html" import verdict %}
 
 {% block title %}ResumeIQ — History{% endblock %}
 
 {% block content %}
 <div class="container py-5">
-    <div class="text-center mb-4">
-        <h1 class="fw-bold">Analysis History</h1>
-        <p class="text-muted">
+    <div class="page-intro pt-0">
+        <p class="eyebrow mb-2">The file drawer</p>
+        <h1>Analysis history</h1>
+        <p class="lead-muted">
             Every resume match you've run, grouped by company and job title so you can
             compare resume versions for the same role side by side.
         </p>
@@ -16,7 +18,7 @@
         <div class="col-lg-9">
             {% if groups %}
             {% for group in groups %}
-            <div class="card shadow-sm mb-3 history-group-card" id="role-{{ group.role_key }}">
+            <div class="sheet mb-3 history-group-card" id="role-{{ group.role_key }}">
                 <button
                     class="btn history-group-toggle w-100 text-start d-flex justify-content-between align-items-center p-3"
                     type="button"
@@ -28,9 +30,9 @@
                     <span class="fw-semibold">{{ group.company }} &mdash; {{ group.job_title }}</span>
                     <span class="d-flex align-items-center gap-2">
                         {% if group.is_multi %}
-                        <span class="badge badge-gap">{{ group.versions|length }} versions</span>
+                        <span class="tag">{{ group.versions|length }} versions</span>
                         {% else %}
-                        <span class="text-muted small">{{ group.versions[0].overall_score }}%</span>
+                        <span class="small">{{ group.versions[0].overall_score }}% {{ verdict(group.versions[0].overall_score) }}</span>
                         {% endif %}
                         <span class="history-group-caret" aria-hidden="true">&#9662;</span>
                     </span>
@@ -62,7 +64,7 @@
                                         <td class="ps-4">
                                             v{{ row.version }}
                                             {% if row.id == group.best_id %}
-                                            <span class="badge bg-score-strong text-dark ms-1">Best</span>
+                                            <span class="hl best-tag ms-1">Best</span>
                                             {% endif %}
                                         </td>
                                         {% endif %}
@@ -102,11 +104,9 @@
                                             {{ row.created_at }}
                                         </td>
                                         <td>{{ row.resume_filename }}</td>
-                                        <td class="text-end pe-4 fw-semibold
-                                            {% if row.overall_score >= 75 %}text-score-strong
-                                            {% elif row.overall_score >= 50 %}text-score-partial
-                                            {% else %}text-score-weak{% endif %}">
-                                            {{ row.overall_score }}%
+                                        <td class="text-end pe-4 text-nowrap">
+                                            <span class="fw-semibold">{{ row.overall_score }}%</span>
+                                            {{ verdict(row.overall_score) }}
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -118,11 +118,9 @@
             </div>
             {% endfor %}
             {% else %}
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <div class="text-center text-muted py-5">
-                        No analyses yet. <a href="/">Run your first one</a>.
-                    </div>
+            <div class="sheet">
+                <div class="text-center text-muted py-5">
+                    No analyses yet. <a href="/">Run your first one</a>.
                 </div>
             </div>
             {% endif %}
