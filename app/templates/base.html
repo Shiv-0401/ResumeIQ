@@ -4,42 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}ResumeIQ{% endblock %}</title>
-    <script>
-        // Applied before first paint so there's no flash of the wrong theme.
-        (function () {
-            var saved = localStorage.getItem("riq-theme");
-            var theme = saved === "light" || saved === "dark"
-                ? saved
-                : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-            document.documentElement.setAttribute("data-bs-theme", theme);
-        })();
-    </script>
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet"
     >
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg border-bottom border-secondary-subtle">
-        <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
-                <span class="brand-mark">IQ</span>
-                <span>ResumeIQ</span>
-            </a>
-            <div class="d-flex gap-2 align-items-center flex-wrap">
-                <a class="btn btn-sm btn-outline-secondary" href="/">New Analysis</a>
-                <a class="btn btn-sm btn-outline-secondary" href="/cover-letter">Cover Letter</a>
-                <a class="btn btn-sm btn-outline-secondary" href="/history">History</a>
-                <button
-                    type="button"
-                    id="theme-toggle"
-                    class="btn btn-sm btn-outline-secondary"
-                    aria-label="Toggle dark and light mode"
-                    title="Toggle dark / light mode"
-                >
-                    <span id="theme-toggle-icon" aria-hidden="true">&#9789;</span>
-                </button>
+    <nav class="desk-nav" aria-label="Main">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <a class="brand" href="/">ResumeIQ</a>
+            <div class="nav-links">
+                <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>New analysis</a>
+                <a href="/cover-letter" {% if request.path.startswith('/cover-letter') %}aria-current="page"{% endif %}>Cover letter</a>
+                <a href="/history" {% if request.path.startswith('/history') %}aria-current="page"{% endif %}>History</a>
             </div>
         </div>
     </nav>
@@ -48,12 +32,11 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="text-center text-muted small py-5">
+    <footer class="site-footer text-center py-5">
         ResumeIQ &mdash; resume vs. job description match analysis
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

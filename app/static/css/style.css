@@ -1,197 +1,264 @@
+/* ==========================================================================
+   ResumeIQ — "marked-up paper resume"
+   A sheet of paper on a desk, graded by a recruiter: red pen for gaps,
+   yellow highlighter for matches, ink for everything else.
+   ========================================================================== */
+
 :root {
-    --riq-accent: #7c5cff;
-    --riq-accent-soft: rgba(124, 92, 255, 0.15);
+    /* --- Palette (the only colors used anywhere) ------------------------- */
+    --desk: #EEEAE2;
+    --paper: #FFFDF8;
+    --ink: #1E2A3A;
+    --muted: #5D6470;
+    --rules: #E3DDD1;
+    --red-pen: #D7263D;
+    --highlighter: #FFE66D;
+    --match-green: #2E7D32;
+
+    /* RGB triplets of the same colors, for translucent washes and shadows */
+    --ink-rgb: 30, 42, 58;
+    --desk-rgb: 238, 234, 226;
+    --red-pen-rgb: 215, 38, 61;
+    --highlighter-rgb: 255, 230, 109;
+
+    --shadow-sheet: 0 1px 2px rgba(var(--ink-rgb), 0.06), 0 6px 20px rgba(var(--ink-rgb), 0.06);
+
+    /* --- Type ------------------------------------------------------------- */
+    --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-hand: "Caveat", "Bradley Hand", cursive;
+
+    /* --- Bootstrap bridge ------------------------------------------------- */
+    --bs-body-font-family: var(--font-body);
+    --bs-body-bg: var(--desk);
+    --bs-body-color: var(--ink);
+    --bs-emphasis-color: var(--ink);
+    --bs-secondary-color: var(--muted);
+    --bs-heading-color: var(--ink);
+    --bs-border-color: var(--rules);
+    --bs-link-color: var(--ink);
+    --bs-link-color-rgb: var(--ink-rgb);
+    --bs-link-hover-color: var(--ink);
+    --bs-link-hover-color-rgb: var(--ink-rgb);
+    --bs-focus-ring-color: rgba(var(--ink-rgb), 0.25);
 }
+
+/* --- Base -------------------------------------------------------------- */
 
 body {
-    background-color: #0f1117;
-    background-image: radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.16), transparent 45%),
-        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.10), transparent 40%);
-    background-attachment: fixed;
-    transition: background-color 0.2s ease;
+    background-color: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
 }
 
-.brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 0.5rem;
-    background: linear-gradient(135deg, #7c5cff, #38bdf8);
-    color: #fff;
-    font-size: 0.75rem;
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--font-serif);
     font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
 }
 
-.hero {
-    padding: 5rem 0 3rem;
+a {
+    color: var(--ink);
+    text-underline-offset: 0.2em;
+    text-decoration-color: rgba(var(--ink-rgb), 0.35);
 }
 
-.hero h1 {
-    font-size: clamp(2.25rem, 4vw, 3.25rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #ffffff, #b9b3ff 60%, #7c5cff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+a:hover {
+    text-decoration-color: var(--ink);
 }
 
-.hero .lead {
-    max-width: 40rem;
-    margin-left: auto;
-    margin-right: auto;
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
 }
 
-.card {
-    background-color: #161923;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 1rem;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+.border-secondary-subtle {
+    border-color: var(--rules) !important;
 }
 
-.card.hero-card {
-    border-color: rgba(124, 92, 255, 0.35);
-    box-shadow: 0 20px 60px rgba(124, 92, 255, 0.12);
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
-.score-ring {
-    font-size: 3.5rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-}
-
-.progress {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-}
-
-.progress-bar {
-    border-radius: 999px;
-}
-
-.badge-gap {
-    background-color: var(--riq-accent-soft);
-    color: #cabfff;
-    border: 1px solid rgba(124, 92, 255, 0.35);
-    font-weight: 500;
-}
-
-.gap-list li {
-    padding: 0.65rem 0.85rem;
-    border-radius: 0.65rem;
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    margin-bottom: 0.5rem;
-}
-
-.table > :not(caption) > * > * {
-    background-color: transparent;
-    color: inherit;
-}
-
-.history-row {
-    cursor: pointer;
-}
-
-.history-row:hover {
-    background-color: rgba(124, 92, 255, 0.08) !important;
-}
-
-.text-score-strong { color: #3ddc84 !important; }
-.text-score-partial { color: #ffc857 !important; }
-.text-score-weak { color: #ff6b6b !important; }
-
-.bg-score-strong { background-color: #3ddc84 !important; }
-.bg-score-partial { background-color: #ffc857 !important; }
-.bg-score-weak { background-color: #ff6b6b !important; }
-
-/* --- Score gauge ---------------------------------------------------- */
-
-.score-gauge-wrap {
-    max-width: 280px;
-    margin: 0 auto;
-}
-
-.score-gauge {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-}
-
-#gauge-needle {
-    transition: transform 1.4s cubic-bezier(.22, 1.4, .36, 1);
-    transform-origin: 100px 100px;
-}
-
-/* --- Keyword heatmap -------------------------------------------------- */
-
-.keyword-heatmap {
-    white-space: pre-wrap;
-    line-height: 1.7;
-    max-height: 24rem;
-    overflow-y: auto;
-    padding: 1rem 1.1rem;
-    border-radius: 0.65rem;
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.keyword-heatmap mark.jd-hit {
-    background-color: rgba(61, 220, 132, 0.28);
-    color: #d8ffe9;
-    border-radius: 0.25rem;
-    padding: 0 0.15rem;
-}
-
-.keyword-heatmap mark.jd-miss {
-    background-color: rgba(255, 107, 107, 0.28);
-    color: #ffe1e1;
-    border-radius: 0.25rem;
-    padding: 0 0.15rem;
-}
-
-.heatmap-legend .legend-swatch {
-    display: inline-block;
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 0.2rem;
-    margin-right: 0.35rem;
-    vertical-align: middle;
-}
-
-.legend-swatch.legend-hit { background-color: #3ddc84; }
-.legend-swatch.legend-miss { background-color: #ff6b6b; }
-
-/* --- Drag & drop upload ------------------------------------------------ */
-
-.upload-dropzone {
-    border: 2px dashed rgba(255, 255, 255, 0.2);
-    border-radius: 0.85rem;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    cursor: pointer;
-    background-color: rgba(255, 255, 255, 0.02);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.upload-dropzone:hover,
-.upload-dropzone:focus-visible {
-    border-color: var(--riq-accent);
-    background-color: var(--riq-accent-soft);
-    outline: none;
-}
-
-.upload-dropzone.dragover {
-    border-color: var(--riq-accent);
-    background-color: var(--riq-accent-soft);
-}
-
-.upload-dropzone .upload-icon {
-    font-size: 1.75rem;
+/* Handwritten margin notes — keep these short and rare. */
+.margin-note {
+    font-family: var(--font-hand);
+    font-size: 1.45rem;
+    font-weight: 600;
     line-height: 1;
-    margin-bottom: 0.5rem;
+    color: var(--red-pen);
+}
+
+/* --- Navigation -------------------------------------------------------- */
+
+.desk-nav {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rules);
+}
+
+.desk-nav .brand {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.desk-nav .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+}
+
+.desk-nav .nav-links a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid transparent;
+}
+
+.desk-nav .nav-links a:hover,
+.desk-nav .nav-links a[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+.site-footer {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* --- Paper sheets (Bootstrap .card is restyled as a sheet) -------------- */
+
+.card,
+.sheet {
+    --bs-card-bg: var(--paper);
+    --bs-card-border-color: var(--rules);
+    background-color: var(--paper);
+    border: 1px solid var(--rules);
+    border-radius: 2px;
+    box-shadow: var(--shadow-sheet);
+}
+
+.sheet-section + .sheet-section {
+    border-top: 1px solid var(--rules);
+}
+
+/* --- Buttons ----------------------------------------------------------- */
+
+.btn {
+    font-family: var(--font-body);
+    font-weight: 600;
+    border-radius: 3px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--ink);
+    --bs-btn-border-color: var(--ink);
+    --bs-btn-color: var(--paper);
+    --bs-btn-hover-bg: var(--paper);
+    --bs-btn-hover-border-color: var(--ink);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-active-bg: var(--ink);
+    --bs-btn-active-border-color: var(--ink);
+    --bs-btn-active-color: var(--paper);
+    --bs-btn-focus-shadow-rgb: var(--ink-rgb);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--ink);
+    --bs-btn-border-color: var(--ink);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: var(--ink);
+    --bs-btn-hover-border-color: var(--ink);
+    --bs-btn-hover-color: var(--paper);
+    --bs-btn-active-bg: var(--ink);
+    --bs-btn-active-border-color: var(--ink);
+    --bs-btn-active-color: var(--paper);
+    --bs-btn-focus-shadow-rgb: var(--ink-rgb);
+}
+
+/* --- Forms ------------------------------------------------------------- */
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control {
+    background-color: var(--paper);
+    border: 1px solid var(--rules);
+    border-radius: 2px;
+    color: var(--ink);
+}
+
+.form-control::placeholder {
+    color: var(--muted);
+}
+
+.form-control:focus {
+    background-color: var(--paper);
+    border-color: var(--ink);
+    color: var(--ink);
+    box-shadow: 0 0 0 0.2rem rgba(var(--ink-rgb), 0.12);
+}
+
+.form-text {
+    color: var(--muted);
+}
+
+.form-check-input {
+    border-color: var(--muted);
+    background-color: var(--paper);
+}
+
+.form-check-input:checked {
+    background-color: var(--ink);
+    border-color: var(--ink);
+}
+
+.form-check-input:focus {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 0.2rem rgba(var(--ink-rgb), 0.15);
+}
+
+.alert-danger {
+    background-color: var(--paper);
+    border: 1px solid var(--rules);
+    border-left: 3px solid var(--red-pen);
+    border-radius: 2px;
+    color: var(--ink);
+}
+
+/* --- Score verdicts (color is never the only signal: a word goes with it) */
+
+.text-score-strong { color: var(--match-green) !important; }
+.text-score-weak { color: var(--red-pen) !important; }
+
+.verdict {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.verdict-strong { color: var(--match-green); }
+.verdict-fair { color: var(--muted); }
+
+.verdict-low {
+    color: var(--red-pen);
+    text-decoration: underline wavy var(--red-pen) 1px;
+    text-underline-offset: 0.25em;
 }
 
 /* --- Loading overlay ---------------------------------------------------- */
@@ -205,299 +272,26 @@ body {
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    background-color: rgba(10, 11, 16, 0.85);
-    backdrop-filter: blur(4px);
-    color: #fff;
+    padding: 1.5rem;
+    background-color: rgba(var(--desk-rgb), 0.96);
+    color: var(--ink);
     text-align: center;
+}
+
+.loading-overlay .spinner-border {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 2px;
+    color: var(--ink);
 }
 
 .loading-overlay.d-none {
     display: none;
 }
 
-/* --- Light theme overrides ---------------------------------------------- */
-
-:root[data-bs-theme="light"] body {
-    background-color: #f4f5fb;
-    background-image: radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.10), transparent 45%),
-        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.08), transparent 40%);
-}
-
-:root[data-bs-theme="light"] .hero h1 {
-    background: linear-gradient(135deg, #2b2160, #6c4fe0 60%, #7c5cff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-:root[data-bs-theme="light"] .card {
-    background-color: #ffffff;
-    border-color: rgba(0, 0, 0, 0.08);
-}
-
-:root[data-bs-theme="light"] .card.hero-card {
-    border-color: rgba(124, 92, 255, 0.3);
-    box-shadow: 0 20px 50px rgba(124, 92, 255, 0.08);
-}
-
-:root[data-bs-theme="light"] .progress {
-    background-color: rgba(0, 0, 0, 0.08);
-}
-
-:root[data-bs-theme="light"] .badge-gap {
-    background-color: rgba(124, 92, 255, 0.1);
-    color: #4b3aa8;
-    border-color: rgba(124, 92, 255, 0.3);
-}
-
-:root[data-bs-theme="light"] .gap-list li {
-    background-color: rgba(0, 0, 0, 0.025);
-    border-color: rgba(0, 0, 0, 0.08);
-}
-
-:root[data-bs-theme="light"] .history-row:hover {
-    background-color: rgba(124, 92, 255, 0.08) !important;
-}
-
-:root[data-bs-theme="light"] .keyword-heatmap {
-    background-color: rgba(0, 0, 0, 0.02);
-    border-color: rgba(0, 0, 0, 0.08);
-}
-
-:root[data-bs-theme="light"] .keyword-heatmap mark.jd-hit {
-    background-color: rgba(61, 220, 132, 0.28);
-    color: #0d5c33;
-}
-
-:root[data-bs-theme="light"] .keyword-heatmap mark.jd-miss {
-    background-color: rgba(255, 107, 107, 0.28);
-    color: #7a1414;
-}
-
-:root[data-bs-theme="light"] .upload-dropzone {
-    border-color: rgba(0, 0, 0, 0.15);
-    background-color: rgba(0, 0, 0, 0.015);
-}
-
-:root[data-bs-theme="light"] .loading-overlay {
-    background-color: rgba(244, 245, 251, 0.9);
-    color: #14162a;
-}
-
-/* --- Requirement list (JD summary) --------------------------------------- */
-
-.requirement-list {
-    padding-left: 1.25rem;
-}
-
-.requirement-list li {
-    margin-bottom: 0.5rem;
-    line-height: 1.5;
-}
-
-/* --- Resource links (skill gap roadmap) ---------------------------------- */
-
-.resource-link {
-    display: inline-block;
-    font-size: 0.8rem;
-    color: var(--riq-accent);
-    text-decoration: none;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.resource-link:hover {
-    text-decoration: underline;
-}
-
-:root[data-bs-theme="light"] .resource-link {
-    color: #5a3fd6;
-}
-
-/* --- Interview questions --------------------------------------------------- */
-
-.interview-question:last-child {
-    border-bottom: none !important;
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-}
-
-.interview-answer {
-    padding: 0.65rem 0.85rem;
-    border-radius: 0.65rem;
-    background-color: rgba(124, 92, 255, 0.06);
-    border: 1px solid rgba(124, 92, 255, 0.18);
-    line-height: 1.5;
-}
-
-.interview-answer-label {
-    font-weight: 600;
-    color: var(--riq-accent);
-    margin-right: 0.25rem;
-}
-
-:root[data-bs-theme="light"] .interview-answer {
-    background-color: rgba(124, 92, 255, 0.05);
-    border-color: rgba(124, 92, 255, 0.15);
-}
-
-:root[data-bs-theme="light"] .interview-answer-label {
-    color: #5a3fd6;
-}
-
-/* --- History: collapsible role groups --------------------------------------- */
-
-.history-group-card {
-    overflow: hidden;
-}
-
-.history-group-toggle {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    color: inherit;
-}
-
-.history-group-toggle:hover,
-.history-group-toggle:focus {
-    background-color: rgba(124, 92, 255, 0.06);
-    color: inherit;
-}
-
-.history-group-caret {
-    display: inline-block;
-    transition: transform 0.2s ease;
-}
-
-.history-group-toggle[aria-expanded="true"] .history-group-caret {
-    transform: rotate(180deg);
-}
-
-/* --- Version tracker --------------------------------------------------------- */
-
-.version-banner {
-    background-color: var(--riq-accent-soft);
-    border: 1px solid rgba(124, 92, 255, 0.35);
-    color: inherit;
-}
-
-.best-version-row {
-    background-color: rgba(61, 220, 132, 0.1) !important;
-}
-
-:root[data-bs-theme="light"] .version-banner {
-    background-color: rgba(124, 92, 255, 0.08);
-    border-color: rgba(124, 92, 255, 0.3);
-    color: #2b2160;
-}
-
-/* --- Cover letter output ------------------------------------------------------ */
-
-.cover-letter-output {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    resize: vertical;
-}
-
-/* --- Results header + pending role confirmation ------------------------------ */
-
-.results-for-line {
-    font-size: 1.35rem;
-    font-weight: 600;
-}
-
-.pending-field-placeholder {
-    font-style: italic;
-    color: #ffc857;
-}
-
-.pending-role-card {
-    border-color: rgba(255, 200, 87, 0.4);
-    box-shadow: 0 10px 30px rgba(255, 200, 87, 0.08);
-}
-
-:root[data-bs-theme="light"] .pending-field-placeholder {
-    color: #97690a;
-}
-
-:root[data-bs-theme="light"] .pending-role-card {
-    border-color: rgba(255, 200, 87, 0.5);
-    box-shadow: 0 10px 24px rgba(255, 200, 87, 0.12);
-}
-
-/* --- History: inline editing (company / job title) --------------------------- */
-
-.editable-cell {
-    position: relative;
-    white-space: nowrap;
-    cursor: default;
-}
-
-.editable-display.needs-attention {
-    display: inline-block;
-    background-color: rgba(255, 200, 87, 0.18);
-    border: 1px solid rgba(255, 200, 87, 0.45);
-    border-radius: 0.35rem;
-    padding: 0.1rem 0.4rem;
-    color: #ffc857;
-    font-style: italic;
-}
-
-.edit-icon-btn {
-    background: none;
-    border: none;
-    padding: 0 0.35rem;
-    margin-left: 0.15rem;
-    font-size: 0.85rem;
-    line-height: 1;
-    color: var(--riq-accent);
-    opacity: 0;
-    cursor: pointer;
-    transition: opacity 0.15s ease;
-}
-
-.editable-cell:hover .edit-icon-btn,
-.editable-cell:focus-within .edit-icon-btn {
-    opacity: 1;
-}
-
-.editable-cell.is-editing .edit-icon-btn {
-    visibility: hidden;
-}
-
-.editable-cell.is-editing .editable-display {
-    display: none;
-}
-
-.editable-input {
-    display: inline-block;
-    width: 11rem;
-    max-width: 100%;
-}
-
-.save-checkmark {
-    display: inline-block;
-    margin-left: 0.35rem;
-    color: #3ddc84;
-    font-weight: 700;
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.save-checkmark.show {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.editable-cell.edit-error .editable-input {
-    border-color: #ff6b6b !important;
-    box-shadow: 0 0 0 0.15rem rgba(255, 107, 107, 0.25);
-}
-
-:root[data-bs-theme="light"] .editable-display.needs-attention {
-    background-color: rgba(255, 200, 87, 0.22);
-    border-color: rgba(255, 200, 87, 0.55);
-    color: #7a5300;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
