@@ -240,11 +240,12 @@ a:hover {
 
 /* --- Score verdicts (color is never the only signal: a word goes with it) */
 
+/* Used by upload.js for the "file chosen" tick */
 .text-score-strong { color: var(--match-green) !important; }
-.text-score-weak { color: var(--red-pen) !important; }
 
 .verdict {
     display: inline-block;
+    font-family: var(--font-body);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -939,6 +940,10 @@ mark.jd-miss {
 
 .history-row {
     cursor: pointer;
+}
+
+.history-row > td {
+    white-space: nowrap;
 }
 
 .best-version-row > td {

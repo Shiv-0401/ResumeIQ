@@ -5,7 +5,7 @@
 
 {% block content %}
 <div class="container py-5">
-    <div class="page-intro pt-0">
+    <div class="page-intro mx-auto pt-0">
         <p class="eyebrow mb-2">The file drawer</p>
         <h1>Analysis history</h1>
         <p class="lead-muted">
@@ -32,7 +32,7 @@
                         {% if group.is_multi %}
                         <span class="tag">{{ group.versions|length }} versions</span>
                         {% else %}
-                        <span class="small">{{ group.versions[0].overall_score }}% {{ verdict(group.versions[0].overall_score) }}</span>
+                        <span class="small text-nowrap">{{ group.versions[0].overall_score }}% {{ verdict(group.versions[0].overall_score) }}</span>
                         {% endif %}
                         <span class="history-group-caret" aria-hidden="true">&#9662;</span>
                     </span>
