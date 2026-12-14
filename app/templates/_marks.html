@@ -1,0 +1,6 @@
+{# Score verdict as a word, so meaning never rests on color alone. #}
+{% macro verdict(score) -%}
+{% if score >= 75 %}<span class="verdict verdict-strong">Strong</span>
+{%- elif score >= 50 %}<span class="verdict verdict-fair">Fair</span>
+{%- else %}<span class="verdict verdict-low">Low</span>{% endif %}
+{%- endmacro %}

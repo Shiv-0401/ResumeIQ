@@ -400,3 +400,385 @@ a:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* --- Results: the graded paper ------------------------------------------ */
+
+.sheet-padded {
+    padding: 1.75rem 2rem;
+}
+
+.sheet > .sheet-section,
+.graded-paper > .graded-header,
+.graded-paper > .graded-summary {
+    padding-left: 2.75rem;
+    padding-right: 2.75rem;
+}
+
+.sheet > .sheet-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.graded-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-top: 2.5rem;
+}
+
+.results-for-line {
+    font-size: clamp(1.4rem, 3.6vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+}
+
+.results-for-line .at {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.pending-field-placeholder {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 1.15em;
+    color: var(--red-pen);
+}
+
+.graded-summary {
+    padding-bottom: 1.75rem;
+    margin: 0;
+}
+
+.graded-summary .verdict {
+    margin-right: 0.4rem;
+}
+
+/* Overall score: a big number circled in red pen, top corner of the page */
+.score-mark {
+    position: relative;
+    flex: 0 0 auto;
+    width: 10.5rem;
+    height: 8.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -0.75rem;
+    margin-right: -0.75rem;
+}
+
+.score-circle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.score-circle path {
+    fill: none;
+    stroke: var(--red-pen);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pen-draw 0.9s 0.2s ease-out forwards;
+}
+
+@keyframes pen-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.score-number {
+    position: relative;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.score-out-of {
+    position: relative;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.section-title {
+    font-size: 1.2rem;
+    margin-bottom: 1.1rem;
+}
+
+.subsection-title {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 1.5rem 0 0.6rem;
+}
+
+/* Sub-score rows with thin ink bars */
+.score-row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr 4.5rem 4rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 0;
+}
+
+.score-row-compact {
+    grid-template-columns: 9rem 1fr 4.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.92rem;
+}
+
+.score-row-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.score-row-verdict {
+    text-align: left;
+}
+
+.ink-bar {
+    display: block;
+    height: 2px;
+    background-color: var(--rules);
+}
+
+.ink-bar > span {
+    display: block;
+    height: 100%;
+    background-color: var(--ink);
+}
+
+.ats-total {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.ats-total .out-of {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.ats-total .verdict {
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+.version-note {
+    font-size: 0.92rem;
+    color: var(--ink);
+}
+
+.version-note a {
+    margin-left: 0.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .sheet > .sheet-section,
+    .graded-paper > .graded-header,
+    .graded-paper > .graded-summary {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .sheet-padded {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .graded-header {
+        flex-direction: column-reverse;
+        padding-top: 1.75rem;
+    }
+
+    .score-mark {
+        align-self: flex-end;
+        margin: -0.5rem -0.25rem -0.5rem 0;
+    }
+
+    .score-row,
+    .score-row-compact {
+        grid-template-columns: 1fr auto auto;
+        grid-template-areas:
+            "label value verdict"
+            "bar bar bar";
+        gap: 0.35rem 0.75rem;
+    }
+
+    .score-row-label { grid-area: label; }
+    .score-row-value { grid-area: value; }
+    .score-row-verdict { grid-area: verdict; }
+    .score-row .ink-bar { grid-area: bar; }
+}
+
+/* --- Lists on the paper -------------------------------------------------- */
+
+.requirement-list,
+.change-list {
+    padding-left: 1.4rem;
+}
+
+.requirement-list li,
+.change-list li {
+    margin-bottom: 0.6rem;
+    padding-left: 0.25rem;
+}
+
+.requirement-list li::marker,
+.change-list li::marker {
+    font-family: var(--font-serif);
+    color: var(--muted);
+}
+
+.dash-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.dash-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: 0.35rem;
+}
+
+.dash-list li::before {
+    content: "\2013";
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+}
+
+.resource-link {
+    margin-left: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* --- Skills: highlighter for matches, red pen for gaps ------------------ */
+
+.skill-group {
+    position: relative;
+}
+
+.skill-group:first-of-type .subsection-title {
+    margin-top: 0;
+}
+
+.inline-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Highlighter stroke: soft, slightly uneven ends via stacked gradients */
+.hl {
+    padding: 0.05em 0.4em;
+    margin: 0 -0.1em;
+    border-radius: 0.8em 0.3em 0.9em 0.35em;
+    background:
+        linear-gradient(104deg,
+            rgba(var(--highlighter-rgb), 0) 0.9%,
+            rgba(var(--highlighter-rgb), 1) 2.4%,
+            rgba(var(--highlighter-rgb), 0.85) 5.8%,
+            rgba(var(--highlighter-rgb), 0.75) 50%,
+            rgba(var(--highlighter-rgb), 0.9) 93%,
+            rgba(var(--highlighter-rgb), 0.7) 96%,
+            rgba(var(--highlighter-rgb), 0) 98%),
+        linear-gradient(183deg,
+            rgba(var(--highlighter-rgb), 0) 0%,
+            rgba(var(--highlighter-rgb), 0.35) 7.9%,
+            rgba(var(--highlighter-rgb), 0) 15%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: var(--ink);
+}
+
+/* Red-pen underline: a slightly tilted, curved stroke under the word */
+.pen-mark {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.1em;
+}
+
+.pen-mark::after {
+    content: "";
+    position: absolute;
+    left: -0.15em;
+    right: -0.2em;
+    bottom: -0.2em;
+    height: 0.45em;
+    border-bottom: 2px solid var(--red-pen);
+    border-radius: 0 0 50% 45% / 0 0 100% 80%;
+    transform: rotate(-1.5deg);
+}
+
+.inline-list li:nth-child(even) .pen-mark::after {
+    transform: rotate(1deg);
+    border-radius: 0 0 45% 55% / 0 0 80% 100%;
+}
+
+.missing-block .margin-note {
+    position: absolute;
+    top: -0.45rem;
+    right: 0;
+    transform: rotate(-6deg);
+}
+
+.other-skills {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+/* --- Interview questions --------------------------------------------------- */
+
+.interview-question + .interview-question {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rules);
+}
+
+.interview-q {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.interview-num {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.interview-answer {
+    padding-left: 1rem;
+    border-left: 2px solid var(--ink);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.interview-answer-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
