@@ -1285,3 +1285,26 @@ mark.jd-miss {
         padding: 0.25rem 0.75rem 0.5rem;
     }
 }
+
+/* --- 404: an empty desk with one sticky note ----------------------------- */
+
+.empty-desk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+}
+
+.lost-note {
+    width: 15rem;
+    max-width: 100%;
+    margin: 0;
+    padding: 3.25rem 1.5rem;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sticky-text);
+    transform: rotate(-3deg);
+}
