@@ -1057,3 +1057,231 @@ mark.jd-miss {
         transform: none;
     }
 }
+
+/* --- History: a drawer of manila folders, one tab per screening --------- */
+
+.file-drawer {
+    padding-top: 0.5rem;
+}
+
+.filed-folder {
+    --bs-body-color: var(--folder-text);
+    --bs-secondary-color: var(--folder-text);
+    --rule: rgba(var(--folder-text-rgb), 0.25);
+    color: var(--folder-text);
+}
+
+.filed-folder + .filed-folder {
+    margin-top: 1rem;
+}
+
+.filed-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(32rem, 100%);
+    padding: 0.7rem 1.1rem 0.6rem;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background-color: var(--folder);
+    color: var(--folder-text);
+    text-align: left;
+    box-shadow: 1px 0 0 var(--desk-edge);
+}
+
+.filed-tab:hover .filed-tab-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.filed-tab:focus-visible {
+    outline: 2px solid var(--desk-text);
+    outline-offset: 2px;
+}
+
+.filed-folder:nth-child(3n+2) .filed-tab { margin-left: 20%; }
+.filed-folder:nth-child(3n) .filed-tab { margin-left: 40%; }
+
+.filed-tab-title {
+    font-weight: 600;
+}
+
+.filed-tab-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+}
+
+/* A small chevron drawn with borders, pointing down when closed */
+.filed-caret {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.filed-tab[aria-expanded="true"] .filed-caret {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+/* The folder body; the ::after strip is its front edge, always visible */
+.filed-body {
+    padding: 0.5rem 1.25rem 0.75rem;
+    background-color: var(--folder);
+    box-shadow: 1px 0 0 var(--desk-edge);
+}
+
+.filed-folder::after {
+    content: "";
+    display: block;
+    height: 0.6rem;
+    background-color: var(--folder);
+    border-radius: 0 6px 6px 6px;
+    box-shadow: var(--edge);
+}
+
+.filed-folder:nth-child(3n+2)::after,
+.filed-folder:nth-child(3n)::after {
+    border-radius: 6px;
+}
+
+.filed-explanation {
+    margin: 0.5rem 0 0.75rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--folder-text);
+    --bs-table-border-color: var(--rule);
+    --bs-table-hover-bg: rgba(var(--folder-text-rgb), 0.08);
+    --bs-table-hover-color: var(--folder-text);
+    font-size: 0.9rem;
+}
+
+.table thead th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.history-row {
+    cursor: pointer;
+}
+
+.history-row > td {
+    white-space: nowrap;
+}
+
+/* Best version: run through with the highlighter, plus a "Best" label */
+.best-version-row > td {
+    box-shadow: inset 0 0 0 9999px var(--highlighter) !important;
+}
+
+.best-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Inline editing of company / job title */
+.editable-cell {
+    position: relative;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.editable-display.needs-attention {
+    font-style: italic;
+    text-decoration: underline wavy var(--red-pen) 1.5px;
+    text-underline-offset: 0.3em;
+}
+
+.edit-icon-btn {
+    background: none;
+    border: none;
+    padding: 0 0.3rem;
+    margin-left: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+.editable-cell.is-editing .edit-icon-btn {
+    visibility: hidden;
+}
+
+.editable-cell.is-editing .editable-display {
+    display: none;
+}
+
+.editable-input {
+    display: inline-block;
+    width: 11rem;
+    max-width: 100%;
+}
+
+.save-checkmark {
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.save-checkmark.show {
+    opacity: 1;
+}
+
+.editable-cell.edit-error .editable-input {
+    border-color: var(--red-pen) !important;
+    box-shadow: 0 0 0 0.15rem rgba(var(--red-pen-rgb), 0.3);
+}
+
+.empty-drawer {
+    max-width: 18rem;
+    margin: 1rem auto 0;
+    text-align: center;
+}
+
+.empty-drawer .sticky-note {
+    font-size: 1.8rem;
+    padding: 2rem 1.25rem;
+}
+
+@media (max-width: 767.98px) {
+    .filed-folder:nth-child(n) .filed-tab {
+        margin-left: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.3rem 1rem;
+    }
+
+    .filed-folder::after,
+    .filed-folder:nth-child(n)::after {
+        border-radius: 0 0 6px 6px;
+    }
+
+    .filed-body {
+        padding: 0.25rem 0.75rem 0.5rem;
+    }
+}

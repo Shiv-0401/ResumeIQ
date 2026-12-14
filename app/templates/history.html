@@ -4,54 +4,55 @@
 {% block title %}ResumeIQ — History{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="page-intro mx-auto pt-0">
+<div class="container pb-5">
+    <div class="page-intro mx-auto">
         <p class="eyebrow mb-2">The file drawer</p>
         <h1>Analysis history</h1>
         <p class="lead-muted">
-            Every resume match you've run, grouped by company and job title so you can
+            Every resume match you've run, filed by company and job title so you can
             compare resume versions for the same role side by side.
         </p>
     </div>
 
     <div class="row justify-content-center">
-        <div class="col-lg-9">
+        <div class="col-lg-10">
             {% if groups %}
+            <div class="file-drawer">
             {% for group in groups %}
-            <div class="sheet mb-3 history-group-card" id="role-{{ group.role_key }}">
+            <div class="filed-folder" id="role-{{ group.role_key }}">
                 <button
-                    class="btn history-group-toggle w-100 text-start d-flex justify-content-between align-items-center p-3"
+                    class="filed-tab"
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#collapse-{{ group.role_key }}"
                     aria-expanded="{{ 'true' if group.is_multi else 'false' }}"
                     aria-controls="collapse-{{ group.role_key }}"
                 >
-                    <span class="fw-semibold">{{ group.company }} &mdash; {{ group.job_title }}</span>
-                    <span class="d-flex align-items-center gap-2">
+                    <span class="filed-tab-title">{{ group.company }} &mdash; {{ group.job_title }}</span>
+                    <span class="filed-tab-meta">
                         {% if group.is_multi %}
                         <span class="tag">{{ group.versions|length }} versions</span>
                         {% else %}
-                        <span class="small text-nowrap">{{ group.versions[0].overall_score }}% {{ verdict(group.versions[0].overall_score) }}</span>
+                        <span class="text-nowrap">{{ group.versions[0].overall_score }}% {{ verdict(group.versions[0].overall_score) }}</span>
                         {% endif %}
-                        <span class="history-group-caret" aria-hidden="true">&#9662;</span>
+                        <span class="filed-caret" aria-hidden="true"></span>
                     </span>
                 </button>
                 <div class="collapse {{ 'show' if group.is_multi else '' }}" id="collapse-{{ group.role_key }}">
-                    <div class="card-body p-0 border-top border-secondary-subtle">
+                    <div class="filed-body">
                         {% if group.explanation %}
-                        <div class="p-3 pb-2 text-muted small">{{ group.explanation }}</div>
+                        <p class="filed-explanation small">{{ group.explanation }}</p>
                         {% endif %}
                         <div class="table-responsive">
                             <table class="table table-hover align-middle mb-0">
                                 <thead>
                                     <tr>
-                                        {% if group.is_multi %}<th class="ps-4">Version</th>{% endif %}
-                                        <th class="{% if not group.is_multi %}ps-4{% endif %}">Company</th>
+                                        {% if group.is_multi %}<th>Version</th>{% endif %}
+                                        <th>Company</th>
                                         <th>Job Title</th>
                                         <th>Date</th>
                                         <th>Resume</th>
-                                        <th class="text-end pe-4">Overall Score</th>
+                                        <th class="text-end">Overall Score</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -61,15 +62,15 @@
                                         onclick="window.location='/history/{{ row.id }}'"
                                     >
                                         {% if group.is_multi %}
-                                        <td class="ps-4">
+                                        <td>
                                             v{{ row.version }}
                                             {% if row.id == group.best_id %}
-                                            <span class="hl best-tag ms-1">Best</span>
+                                            <span class="best-tag ms-1">Best</span>
                                             {% endif %}
                                         </td>
                                         {% endif %}
                                         <td
-                                            class="{% if not group.is_multi %}ps-4{% endif %} editable-cell"
+                                            class="editable-cell"
                                             data-analysis-id="{{ row.id }}"
                                             data-field="company"
                                         >
@@ -81,8 +82,8 @@
                                                 class="edit-icon-btn"
                                                 aria-label="Edit company"
                                                 title="Edit company"
-                                            >&#9998;</button>
-                                            <span class="save-checkmark" aria-hidden="true">&#10003;</span>
+                                            >Edit</button>
+                                            <span class="save-checkmark" aria-hidden="true">Saved</span>
                                         </td>
                                         <td
                                             class="editable-cell"
@@ -97,14 +98,12 @@
                                                 class="edit-icon-btn"
                                                 aria-label="Edit job title"
                                                 title="Edit job title"
-                                            >&#9998;</button>
-                                            <span class="save-checkmark" aria-hidden="true">&#10003;</span>
+                                            >Edit</button>
+                                            <span class="save-checkmark" aria-hidden="true">Saved</span>
                                         </td>
-                                        <td class="text-muted">
-                                            {{ row.created_at }}
-                                        </td>
+                                        <td>{{ row.created_at }}</td>
                                         <td>{{ row.resume_filename }}</td>
-                                        <td class="text-end pe-4 text-nowrap">
+                                        <td class="text-end text-nowrap">
                                             <span class="fw-semibold">{{ row.overall_score }}%</span>
                                             {{ verdict(row.overall_score) }}
                                         </td>
@@ -117,11 +116,11 @@
                 </div>
             </div>
             {% endfor %}
+            </div>
             {% else %}
-            <div class="sheet">
-                <div class="text-center text-muted py-5">
-                    No analyses yet. <a href="/">Run your first one</a>.
-                </div>
+            <div class="empty-drawer">
+                <p class="sticky-note hand mb-0">No screenings filed yet.</p>
+                <p class="mt-4 mb-0"><a href="/">Run your first one</a></p>
             </div>
             {% endif %}
         </div>
