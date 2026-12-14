@@ -7,88 +7,90 @@
     <p class="eyebrow mb-2">Template-based &middot; no API key needed</p>
     <h1>Generate a tailored cover letter</h1>
     <p class="lead-muted">
-        Paste the job description and upload your resume. We'll pull your matching
+        Clip in the job posting and drop your resume. We'll pull your matching
         skills and experience straight from your resume into a ready-to-copy letter.
     </p>
 </div>
 
 <div class="container pb-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8 col-xl-7">
+        <div class="col-xl-10">
             {% if error %}
             <div class="alert alert-danger" role="alert">{{ error }}</div>
             {% endif %}
 
             {% if cover_letter %}
-            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-2">
-                <h2 class="h4 mb-0">Your cover letter</h2>
-                <button type="button" id="copy-letter-btn" class="btn btn-sm btn-outline-secondary">
-                    Copy to clipboard
-                </button>
+            <div class="letter-wrap mb-5">
+                <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+                    <h2 class="h4 mb-0">Your cover letter</h2>
+                    <button type="button" id="copy-letter-btn" class="btn btn-sm btn-outline-secondary">
+                        Copy to clipboard
+                    </button>
+                </div>
+                <textarea
+                    id="cover-letter-text"
+                    class="cover-letter-output sheet"
+                    rows="18"
+                    readonly
+                    aria-label="Generated cover letter"
+                >{{ cover_letter }}</textarea>
             </div>
-            <textarea
-                id="cover-letter-text"
-                class="cover-letter-output sheet mb-5"
-                rows="18"
-                readonly
-                aria-label="Generated cover letter"
-            >{{ cover_letter }}</textarea>
             {% endif %}
 
-            <div class="sheet sheet-form">
-                {% if cover_letter %}<h2 class="h5 mb-3">Write another</h2>{% endif %}
-                <form id="analyze-form" action="/cover-letter" method="post" enctype="multipart/form-data">
-                    <div class="mb-4">
-                        <label for="job_description" class="form-label">
-                            Job description
-                        </label>
-                        <textarea
-                            class="form-control"
-                            id="job_description"
-                            name="job_description"
-                            rows="8"
-                            placeholder="Paste the full job description here..."
-                            required
-                        >{{ job_description or "" }}</textarea>
-                    </div>
+            <form id="analyze-form" action="/cover-letter" method="post" enctype="multipart/form-data">
+                <div class="folder intake-folder">
+                    <span class="folder-tab">{% if cover_letter %}Write another{% else %}New letter{% endif %}</span>
 
-                    <div class="mb-4">
-                        <label class="form-label" for="resume">
-                            Resume (PDF or TXT)
-                        </label>
-                        <div
-                            id="upload-dropzone"
-                            class="upload-dropzone"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Upload resume by clicking or dragging a file here"
-                        >
-                            <div id="upload-dropzone-content">
-                                <svg class="upload-icon" viewBox="0 0 32 40" aria-hidden="true">
-                                    <path d="M3 1h18l8 8v30H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                                    <path d="M21 1v8h8M8 18h16M8 23h16M8 28h10" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                </svg>
-                                <p class="mb-1 fw-semibold">Drop your resume in the tray</p>
-                                <p class="text-muted small mb-0">or click to browse (.pdf, .txt)</p>
-                            </div>
-                            <input
-                                class="visually-hidden"
-                                type="file"
-                                id="resume"
-                                name="resume"
-                                accept=".pdf,.txt"
+                    <div class="intake-grid">
+                        <div class="posting">
+                            <span class="binder-clip" aria-hidden="true"></span>
+                            <label for="job_description" class="posting-label">Job posting</label>
+                            <textarea
+                                class="posting-text"
+                                id="job_description"
+                                name="job_description"
+                                rows="12"
+                                placeholder="Paste the full job description here..."
                                 required
+                            >{{ job_description or "" }}</textarea>
+                        </div>
+
+                        <div class="intake-side">
+                            <label class="form-label" for="resume">Resume (PDF or TXT)</label>
+                            <div
+                                id="upload-dropzone"
+                                class="upload-dropzone"
+                                tabindex="0"
+                                role="button"
+                                aria-label="Upload resume by clicking or dragging a file here"
                             >
+                                <div id="upload-dropzone-content">
+                                    <svg class="upload-icon" viewBox="0 0 32 40" aria-hidden="true">
+                                        <path d="M3 1h18l8 8v30H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                        <path d="M21 1v8h8M8 18h16M8 23h16M8 28h10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <p class="mb-1 fw-semibold">Drop resume here</p>
+                                    <p class="small mb-0">or click to browse (.pdf, .txt)</p>
+                                </div>
+                                <input
+                                    class="visually-hidden"
+                                    type="file"
+                                    id="resume"
+                                    name="resume"
+                                    accept=".pdf,.txt"
+                                    required
+                                >
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    Generate cover letter
+                                </button>
+                            </div>
                         </div>
                     </div>
-
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            Generate cover letter
-                        </button>
-                    </div>
-                </form>
-            </div>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -96,7 +98,7 @@
 <div id="loading-overlay" class="loading-overlay d-none" role="status" aria-live="polite">
     <div class="spinner-border" aria-hidden="true"></div>
     <div class="fs-5 fw-semibold">Drafting your cover letter&hellip;</div>
-    <div class="text-muted small">Matching your experience to the job description.</div>
+    <div class="small">Matching your experience to the job description.</div>
 </div>
 {% endblock %}
 
