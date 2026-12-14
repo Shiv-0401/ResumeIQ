@@ -1019,3 +1019,41 @@ mark.jd-miss {
     text-decoration-thickness: 2px;
     text-underline-offset: 0.22em;
 }
+
+/* --- Cover letter: a typed letter on white paper ------------------------- */
+
+.letter-wrap {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cover-letter-output {
+    display: block;
+    width: 100%;
+    min-height: 34rem;
+    field-sizing: content;
+    padding: 4.5rem 5rem;
+    border: none;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--ink);
+    resize: none;
+    overflow: hidden;
+    transform: rotate(-0.3deg);
+}
+
+.cover-letter-output:focus-visible {
+    outline: 2px solid var(--desk-text);
+    outline-offset: 4px;
+}
+
+@media (max-width: 575.98px) {
+    .cover-letter-output {
+        padding: 2rem 1.4rem;
+        font-size: 0.9rem;
+        overflow: auto;
+        transform: none;
+    }
+}
