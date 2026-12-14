@@ -1,113 +1,179 @@
 /* ==========================================================================
-   ResumeIQ — "marked-up paper resume"
-   A sheet of paper on a desk, graded by a recruiter: red pen for gaps,
-   yellow highlighter for matches, ink for everything else.
+   ResumeIQ — "the recruiter's desk"
+   Seen from above: a dark slate desk, one bright resume sheet marked up in
+   red pen and highlighter, a manila folder and sticky notes around it.
    ========================================================================== */
 
 :root {
-    /* --- Palette (the only colors used anywhere) ------------------------- */
-    --desk: #EEEAE2;
-    --paper: #FFFDF8;
+    /* --- Palette: the only colors used anywhere ------------------------- */
+    --desk: #2F3A45;
+    --desk-edge: #232B33;
+    --desk-text: #E6EBF0;
+    --desk-muted: #A7B3BF;
+
+    --paper: #FFFFFF;          /* resume sheet and cover letter only */
     --ink: #1E2A3A;
-    --muted: #5D6470;
-    --rules: #E3DDD1;
+
+    --folder: #E2C68C;
+    --folder-text: #3D2E12;
+
+    --sticky: #FFE066;
+    --sticky-text: #3A3000;
+
     --red-pen: #D7263D;
-    --highlighter: #FFE66D;
+    --highlighter: #FFF176;
     --match-green: #2E7D32;
 
-    /* RGB triplets of the same colors, for translucent washes and shadows */
+    /* RGB triplets of the same colors, for washes of a palette color */
     --ink-rgb: 30, 42, 58;
-    --desk-rgb: 238, 234, 226;
+    --desk-rgb: 47, 58, 69;
+    --folder-text-rgb: 61, 46, 18;
     --red-pen-rgb: 215, 38, 61;
-    --highlighter-rgb: 255, 230, 109;
+    --highlighter-rgb: 255, 241, 118;
 
-    --shadow-sheet: 0 1px 2px rgba(var(--ink-rgb), 0.06), 0 6px 20px rgba(var(--ink-rgb), 0.06);
+    /* The paper edge: a hard 1px offset line, never a blurred shadow */
+    --edge: 1px 1px 0 var(--desk-edge);
 
     /* --- Type ------------------------------------------------------------- */
     --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
-    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-hand: "Caveat", "Bradley Hand", cursive;
 
-    /* --- Bootstrap bridge ------------------------------------------------- */
-    --bs-body-font-family: var(--font-body);
+    /* --- Bootstrap bridge: the desk is the default surface --------------- */
+    --bs-body-font-family: var(--font-ui);
     --bs-body-bg: var(--desk);
-    --bs-body-color: var(--ink);
-    --bs-emphasis-color: var(--ink);
-    --bs-secondary-color: var(--muted);
-    --bs-heading-color: var(--ink);
-    --bs-border-color: var(--rules);
-    --bs-link-color: var(--ink);
-    --bs-link-color-rgb: var(--ink-rgb);
-    --bs-link-hover-color: var(--ink);
-    --bs-link-hover-color-rgb: var(--ink-rgb);
-    --bs-focus-ring-color: rgba(var(--ink-rgb), 0.25);
+    --bs-body-color: var(--desk-text);
+    --bs-emphasis-color: var(--desk-text);
+    --bs-secondary-color: var(--desk-muted);
+    --bs-heading-color: var(--desk-text);
+    --bs-border-color: var(--desk-edge);
+    --bs-link-color: var(--desk-text);
+    --bs-link-color-rgb: 230, 235, 240;
+    --bs-link-hover-color: var(--desk-text);
+    --bs-link-hover-color-rgb: 230, 235, 240;
 }
 
 /* --- Base -------------------------------------------------------------- */
 
 body {
     background-color: var(--desk);
-    color: var(--ink);
-    font-family: var(--font-body);
+    color: var(--desk-text);
+    font-family: var(--font-ui);
     line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
-    font-family: var(--font-serif);
-    font-weight: 700;
+    font-family: var(--font-ui);
+    font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--ink);
+    color: var(--bs-heading-color);
 }
 
 a {
-    color: var(--ink);
+    color: inherit;
     text-underline-offset: 0.2em;
-    text-decoration-color: rgba(var(--ink-rgb), 0.35);
-}
-
-a:hover {
-    text-decoration-color: var(--ink);
 }
 
 :focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid currentColor;
     outline-offset: 2px;
-}
-
-.border-secondary-subtle {
-    border-color: var(--rules) !important;
 }
 
 .eyebrow {
     font-size: 0.75rem;
     font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+}
+
+/* --- Surfaces: each one sets its own text, muted and rule colors -------- */
+
+/* Bright paper: the resume sheet and the cover letter, nothing else */
+.sheet {
+    --bs-body-color: var(--ink);
+    --bs-heading-color: var(--ink);
+    --bs-secondary-color: var(--desk);
+    --bs-border-color: var(--desk-text);
+    --rule: var(--desk-text);
+    position: relative;
+    background-color: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--edge);
+}
+
+.sheet h1, .sheet h2, .sheet h3:not(.subsection-title) {
+    font-family: var(--font-serif);
+    font-weight: 700;
+}
+
+/* Manila folder: tabs and side panels */
+.folder {
+    --bs-body-color: var(--folder-text);
+    --bs-heading-color: var(--folder-text);
+    --bs-secondary-color: var(--folder-text);
+    --bs-border-color: rgba(var(--folder-text-rgb), 0.25);
+    --rule: rgba(var(--folder-text-rgb), 0.25);
+    position: relative;
+    margin-top: 1.9rem;               /* room for the tab */
+    padding: 1.5rem 1.5rem 1.6rem;
+    background-color: var(--folder);
+    color: var(--folder-text);
+    border-radius: 0 6px 6px 6px;
+    box-shadow: var(--edge);
+}
+
+.folder-tab {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    max-width: 100%;
+    padding: 0.4rem 1.4rem 0.3rem;
+    background-color: var(--folder);
+    border-radius: 6px 6px 0 0;
+    font-size: 0.75rem;
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--folder-text);
 }
 
-/* Handwritten margin notes — keep these short and rare. */
-.margin-note {
+.folder .section-title {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+/* Sticky note: tips and missing skills, written in Caveat */
+.sticky-note {
+    --bs-body-color: var(--sticky-text);
+    --bs-secondary-color: var(--sticky-text);
+    display: block;
+    padding: 1rem 1.1rem 1.15rem;
+    background-color: var(--sticky);
+    color: var(--sticky-text);
+    box-shadow: var(--edge);
+    transform: rotate(-1.5deg);
+}
+
+.hand {
     font-family: var(--font-hand);
-    font-size: 1.45rem;
     font-weight: 600;
-    line-height: 1;
-    color: var(--red-pen);
+    line-height: 1.05;
 }
 
-/* --- Navigation -------------------------------------------------------- */
+/* --- Navigation and footer (on the desk) -------------------------------- */
 
 .desk-nav {
     padding: 1.1rem 0;
-    border-bottom: 1px solid var(--rules);
+    border-bottom: 1px solid var(--desk-edge);
 }
 
 .desk-nav .brand {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--ink);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    color: var(--desk-text);
     text-decoration: none;
 }
 
@@ -120,71 +186,57 @@ a:hover {
 .desk-nav .nav-links a {
     font-size: 0.92rem;
     font-weight: 500;
-    color: var(--muted);
+    color: var(--desk-muted);
     text-decoration: none;
     padding: 0.2rem 0;
-    border-bottom: 1px solid transparent;
+    border-bottom: 2px solid transparent;
 }
 
 .desk-nav .nav-links a:hover,
 .desk-nav .nav-links a[aria-current="page"] {
-    color: var(--ink);
-    border-bottom-color: var(--ink);
+    color: var(--desk-text);
+    border-bottom-color: var(--desk-text);
 }
 
 .site-footer {
-    color: var(--muted);
+    color: var(--desk-muted);
     font-size: 0.85rem;
-}
-
-/* --- Paper sheets (Bootstrap .card is restyled as a sheet) -------------- */
-
-.card,
-.sheet {
-    --bs-card-bg: var(--paper);
-    --bs-card-border-color: var(--rules);
-    background-color: var(--paper);
-    border: 1px solid var(--rules);
-    border-radius: 2px;
-    box-shadow: var(--shadow-sheet);
-}
-
-.sheet-section + .sheet-section {
-    border-top: 1px solid var(--rules);
 }
 
 /* --- Buttons ----------------------------------------------------------- */
 
 .btn {
-    font-family: var(--font-body);
+    font-family: var(--font-ui);
     font-weight: 600;
-    border-radius: 3px;
+    border-radius: 4px;
 }
 
+/* Ink button: used on the folder and on paper */
 .btn-primary {
     --bs-btn-bg: var(--ink);
     --bs-btn-border-color: var(--ink);
-    --bs-btn-color: var(--paper);
-    --bs-btn-hover-bg: var(--paper);
-    --bs-btn-hover-border-color: var(--ink);
-    --bs-btn-hover-color: var(--ink);
-    --bs-btn-active-bg: var(--ink);
-    --bs-btn-active-border-color: var(--ink);
-    --bs-btn-active-color: var(--paper);
+    --bs-btn-color: var(--desk-text);
+    --bs-btn-hover-bg: var(--desk-edge);
+    --bs-btn-hover-border-color: var(--desk-edge);
+    --bs-btn-hover-color: var(--desk-text);
+    --bs-btn-active-bg: var(--desk-edge);
+    --bs-btn-active-border-color: var(--desk-edge);
+    --bs-btn-active-color: var(--desk-text);
     --bs-btn-focus-shadow-rgb: var(--ink-rgb);
 }
 
+/* Outline button: takes the color of whatever surface it sits on */
 .btn-outline-secondary {
-    --bs-btn-color: var(--ink);
-    --bs-btn-border-color: var(--ink);
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: currentColor;
     --bs-btn-bg: transparent;
-    --bs-btn-hover-bg: var(--ink);
-    --bs-btn-hover-border-color: var(--ink);
-    --bs-btn-hover-color: var(--paper);
-    --bs-btn-active-bg: var(--ink);
-    --bs-btn-active-border-color: var(--ink);
-    --bs-btn-active-color: var(--paper);
-    --bs-btn-focus-shadow-rgb: var(--ink-rgb);
+    --bs-btn-hover-bg: var(--desk-text);
+    --bs-btn-hover-border-color: var(--desk-text);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-active-bg: var(--desk-text);
+    --bs-btn-active-border-color: var(--desk-text);
+    --bs-btn-active-color: var(--ink);
+    --bs-btn-focus-shadow-rgb: 230, 235, 240;
 }
 
 /* --- Forms ------------------------------------------------------------- */
@@ -193,31 +245,32 @@ a:hover {
     font-weight: 600;
 }
 
+/* Inputs look like a printed form field: light grey stock, ink text */
 .form-control {
-    background-color: var(--paper);
-    border: 1px solid var(--rules);
-    border-radius: 2px;
+    background-color: var(--desk-text);
+    border: 1px solid rgba(var(--ink-rgb), 0.35);
+    border-radius: 3px;
     color: var(--ink);
 }
 
 .form-control::placeholder {
-    color: var(--muted);
+    color: var(--desk);
 }
 
 .form-control:focus {
-    background-color: var(--paper);
+    background-color: var(--desk-text);
     border-color: var(--ink);
     color: var(--ink);
-    box-shadow: 0 0 0 0.2rem rgba(var(--ink-rgb), 0.12);
+    box-shadow: 0 0 0 0.2rem rgba(var(--ink-rgb), 0.2);
 }
 
 .form-text {
-    color: var(--muted);
+    color: var(--bs-secondary-color);
 }
 
 .form-check-input {
-    border-color: var(--muted);
-    background-color: var(--paper);
+    border: 1.5px solid currentColor;
+    background-color: var(--desk-text);
 }
 
 .form-check-input:checked {
@@ -227,25 +280,26 @@ a:hover {
 
 .form-check-input:focus {
     border-color: var(--ink);
-    box-shadow: 0 0 0 0.2rem rgba(var(--ink-rgb), 0.15);
+    box-shadow: 0 0 0 0.2rem rgba(var(--ink-rgb), 0.2);
 }
 
+/* Errors: a sticky note with a red-pen stroke down its edge */
 .alert-danger {
-    background-color: var(--paper);
-    border: 1px solid var(--rules);
-    border-left: 3px solid var(--red-pen);
-    border-radius: 2px;
-    color: var(--ink);
+    background-color: var(--sticky);
+    border: none;
+    border-left: 4px solid var(--red-pen);
+    border-radius: 0;
+    color: var(--sticky-text);
+    box-shadow: var(--edge);
 }
 
-/* --- Score verdicts (color is never the only signal: a word goes with it) */
+/* --- Score verdicts: always a word and an arrow, never color alone ------ */
 
 /* Used by upload.js for the "file chosen" tick */
 .text-score-strong { color: var(--match-green) !important; }
 
 .verdict {
     display: inline-block;
-    font-family: var(--font-body);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -253,14 +307,19 @@ a:hover {
     white-space: nowrap;
 }
 
-.verdict-strong { color: var(--match-green); }
-.verdict-fair { color: var(--muted); }
-
-.verdict-low {
-    color: var(--red-pen);
-    text-decoration: underline wavy var(--red-pen) 1px;
-    text-underline-offset: 0.25em;
+.verdict::before {
+    display: inline-block;
+    margin-right: 0.25em;
+    font-weight: 700;
 }
+
+.verdict-strong::before { content: "\2191"; }   /* up arrow */
+.verdict-fair::before { content: "\2192"; }     /* right arrow */
+.verdict-low::before { content: "\2193"; }      /* down arrow */
+
+/* Red and green only where they pass contrast: on white paper */
+.sheet .verdict-strong { color: var(--match-green); }
+.sheet .verdict-low { color: var(--red-pen); }
 
 /* --- Loading overlay ---------------------------------------------------- */
 
@@ -274,8 +333,8 @@ a:hover {
     justify-content: center;
     gap: 1rem;
     padding: 1.5rem;
-    background-color: rgba(var(--desk-rgb), 0.96);
-    color: var(--ink);
+    background-color: rgba(var(--desk-rgb), 0.97);
+    color: var(--desk-text);
     text-align: center;
 }
 
@@ -283,7 +342,6 @@ a:hover {
     width: 2.5rem;
     height: 2.5rem;
     border-width: 2px;
-    color: var(--ink);
 }
 
 .loading-overlay.d-none {
@@ -301,744 +359,20 @@ a:hover {
 
 .page-intro {
     max-width: 46rem;
-    padding-top: 3.5rem;
-    padding-bottom: 2rem;
+    padding-top: 3.25rem;
+    padding-bottom: 1.5rem;
     text-align: center;
 }
 
 .page-intro h1 {
-    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
     line-height: 1.2;
     margin-bottom: 0.9rem;
 }
 
 .lead-muted {
-    color: var(--muted);
+    color: var(--desk-muted);
     font-size: 1.05rem;
     max-width: 36rem;
     margin: 0 auto;
-}
-
-/* --- Upload: a sheet with a paper tray ---------------------------------- */
-
-.sheet-form {
-    padding: 2.5rem 2.75rem;
-}
-
-@media (max-width: 575.98px) {
-    .sheet-form {
-        padding: 1.5rem 1.25rem;
-    }
-}
-
-.upload-dropzone {
-    position: relative;
-    padding: 2rem 1.25rem 2.25rem;
-    text-align: center;
-    cursor: pointer;
-    background-color: var(--desk);
-    border: 1.5px dashed var(--muted);
-    border-radius: 3px 3px 10px 10px;
-    box-shadow: inset 0 3px 6px rgba(var(--ink-rgb), 0.07);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-/* The tray's front lip */
-.upload-dropzone::after {
-    content: "";
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    bottom: 0.6rem;
-    height: 3px;
-    border-radius: 2px;
-    background-color: var(--rules);
-}
-
-.upload-dropzone:hover,
-.upload-dropzone:focus-visible,
-.upload-dropzone.dragover {
-    background-color: var(--paper);
-    border-color: var(--ink);
-    border-style: solid;
-    outline: none;
-}
-
-.upload-dropzone .upload-icon {
-    display: block;
-    width: 1.75rem;
-    height: 2.2rem;
-    margin: 0 auto 0.6rem;
-    color: var(--ink);
-    font-size: 1.6rem;
-    line-height: 2.2rem;
-}
-
-/* --- Small notes under the upload sheet --------------------------------- */
-
-.feature-notes {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 2rem 0 0;
-    text-align: center;
-    font-size: 0.85rem;
-}
-
-.feature-notes dt {
-    font-family: var(--font-serif);
-    font-size: 0.95rem;
-    color: var(--ink);
-}
-
-.feature-notes dd {
-    margin: 0;
-    color: var(--muted);
-}
-
-@media (max-width: 575.98px) {
-    .feature-notes {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* --- Results: the graded paper ------------------------------------------ */
-
-.sheet-padded {
-    padding: 1.75rem 2rem;
-}
-
-.sheet > .sheet-section,
-.graded-paper > .graded-header,
-.graded-paper > .graded-summary {
-    padding-left: 2.75rem;
-    padding-right: 2.75rem;
-}
-
-.sheet > .sheet-section {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-}
-
-.graded-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    padding-top: 2.5rem;
-}
-
-.results-for-line {
-    font-size: clamp(1.4rem, 3.6vw, 2rem);
-    line-height: 1.25;
-    margin-bottom: 0.5rem;
-}
-
-.results-for-line .at {
-    font-weight: 400;
-    font-style: italic;
-    color: var(--muted);
-}
-
-.pending-field-placeholder {
-    font-family: var(--font-hand);
-    font-weight: 600;
-    font-size: 1.15em;
-    color: var(--red-pen);
-}
-
-.graded-summary {
-    padding-bottom: 1.75rem;
-    margin: 0;
-}
-
-.graded-summary .verdict {
-    margin-right: 0.4rem;
-}
-
-/* Overall score: a big number circled in red pen, top corner of the page */
-.score-mark {
-    position: relative;
-    flex: 0 0 auto;
-    width: 10.5rem;
-    height: 8.4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: -0.75rem;
-    margin-right: -0.75rem;
-}
-
-.score-circle {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-.score-circle path {
-    fill: none;
-    stroke: var(--red-pen);
-    stroke-width: 3.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: pen-draw 0.9s 0.2s ease-out forwards;
-}
-
-@keyframes pen-draw {
-    to { stroke-dashoffset: 0; }
-}
-
-.score-number {
-    position: relative;
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 2.6rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-}
-
-.score-out-of {
-    position: relative;
-    margin-top: 0.3rem;
-    font-size: 0.72rem;
-    color: var(--muted);
-}
-
-.section-title {
-    font-size: 1.2rem;
-    margin-bottom: 1.1rem;
-}
-
-.subsection-title {
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 1.5rem 0 0.6rem;
-}
-
-/* Sub-score rows with thin ink bars */
-.score-row {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr 4.5rem 4rem;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.55rem 0;
-}
-
-.score-row-compact {
-    grid-template-columns: 9rem 1fr 4.5rem;
-    padding: 0.35rem 0;
-    font-size: 0.92rem;
-}
-
-.score-row-value {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-}
-
-.score-row-verdict {
-    text-align: left;
-}
-
-.ink-bar {
-    display: block;
-    height: 2px;
-    background-color: var(--rules);
-}
-
-.ink-bar > span {
-    display: block;
-    height: 100%;
-    background-color: var(--ink);
-}
-
-.ats-total {
-    font-family: var(--font-serif);
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.ats-total .out-of {
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: var(--muted);
-}
-
-.ats-total .verdict {
-    margin-left: 0.4rem;
-    vertical-align: middle;
-}
-
-.version-note {
-    font-size: 0.92rem;
-    color: var(--ink);
-}
-
-.version-note a {
-    margin-left: 0.5rem;
-}
-
-@media (max-width: 575.98px) {
-    .sheet > .sheet-section,
-    .graded-paper > .graded-header,
-    .graded-paper > .graded-summary {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-    }
-
-    .sheet-padded {
-        padding: 1.5rem 1.25rem;
-    }
-
-    .graded-header {
-        flex-direction: column-reverse;
-        padding-top: 1.75rem;
-    }
-
-    .score-mark {
-        align-self: flex-end;
-        margin: -0.5rem -0.25rem -0.5rem 0;
-    }
-
-    .score-row,
-    .score-row-compact {
-        grid-template-columns: 1fr auto auto;
-        grid-template-areas:
-            "label value verdict"
-            "bar bar bar";
-        gap: 0.35rem 0.75rem;
-    }
-
-    .score-row-label { grid-area: label; }
-    .score-row-value { grid-area: value; }
-    .score-row-verdict { grid-area: verdict; }
-    .score-row .ink-bar { grid-area: bar; }
-}
-
-/* --- Lists on the paper -------------------------------------------------- */
-
-.requirement-list,
-.change-list {
-    padding-left: 1.4rem;
-}
-
-.requirement-list li,
-.change-list li {
-    margin-bottom: 0.6rem;
-    padding-left: 0.25rem;
-}
-
-.requirement-list li::marker,
-.change-list li::marker {
-    font-family: var(--font-serif);
-    color: var(--muted);
-}
-
-.dash-list {
-    list-style: none;
-    padding-left: 0;
-}
-
-.dash-list li {
-    position: relative;
-    padding-left: 1.1rem;
-    margin-bottom: 0.35rem;
-}
-
-.dash-list li::before {
-    content: "\2013";
-    position: absolute;
-    left: 0;
-    color: var(--muted);
-}
-
-.resource-link {
-    margin-left: 0.25rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* --- Skills: highlighter for matches, red pen for gaps ------------------ */
-
-.skill-group {
-    position: relative;
-}
-
-.skill-group:first-of-type .subsection-title {
-    margin-top: 0;
-}
-
-.inline-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-/* Highlighter stroke: soft, slightly uneven ends via stacked gradients */
-.hl {
-    padding: 0.05em 0.4em;
-    margin: 0 -0.1em;
-    border-radius: 0.8em 0.3em 0.9em 0.35em;
-    background:
-        linear-gradient(104deg,
-            rgba(var(--highlighter-rgb), 0) 0.9%,
-            rgba(var(--highlighter-rgb), 1) 2.4%,
-            rgba(var(--highlighter-rgb), 0.85) 5.8%,
-            rgba(var(--highlighter-rgb), 0.75) 50%,
-            rgba(var(--highlighter-rgb), 0.9) 93%,
-            rgba(var(--highlighter-rgb), 0.7) 96%,
-            rgba(var(--highlighter-rgb), 0) 98%),
-        linear-gradient(183deg,
-            rgba(var(--highlighter-rgb), 0) 0%,
-            rgba(var(--highlighter-rgb), 0.35) 7.9%,
-            rgba(var(--highlighter-rgb), 0) 15%);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-    color: var(--ink);
-}
-
-/* Red-pen underline: a slightly tilted, curved stroke under the word */
-.pen-mark {
-    position: relative;
-    display: inline-block;
-    padding: 0 0.1em;
-}
-
-.pen-mark::after {
-    content: "";
-    position: absolute;
-    left: -0.15em;
-    right: -0.2em;
-    bottom: -0.2em;
-    height: 0.45em;
-    border-bottom: 2px solid var(--red-pen);
-    border-radius: 0 0 50% 45% / 0 0 100% 80%;
-    transform: rotate(-1.5deg);
-}
-
-.inline-list li:nth-child(even) .pen-mark::after {
-    transform: rotate(1deg);
-    border-radius: 0 0 45% 55% / 0 0 80% 100%;
-}
-
-.missing-block .margin-note {
-    position: absolute;
-    top: -0.45rem;
-    right: 0;
-    transform: rotate(-6deg);
-}
-
-.other-skills {
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-/* --- Interview questions --------------------------------------------------- */
-
-.interview-question + .interview-question {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--rules);
-}
-
-.interview-q {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-}
-
-.interview-num {
-    color: var(--muted);
-    font-weight: 400;
-}
-
-.interview-answer {
-    padding-left: 1rem;
-    border-left: 2px solid var(--ink);
-    margin-bottom: 0.75rem;
-    font-size: 0.95rem;
-}
-
-.interview-answer-label {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-/* --- Keyword heatmap: the job description on lined paper ---------------- */
-
-.keyword-heatmap {
-    --line: 1.85rem;
-    white-space: pre-wrap;
-    line-height: var(--line);
-    max-height: 26rem;
-    overflow-y: auto;
-    padding: 0 1rem 0 1.25rem;
-    font-size: 0.92rem;
-    background-color: var(--paper);
-    background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent calc(var(--line) - 1px),
-        var(--rules) calc(var(--line) - 1px),
-        var(--rules) var(--line)
-    );
-    background-attachment: local;
-    border-left: 1px solid rgba(var(--red-pen-rgb), 0.35);
-}
-
-.keyword-heatmap:focus-visible {
-    outline-offset: 4px;
-}
-
-mark.jd-hit,
-mark.jd-miss {
-    padding: 0 0.15em;
-    color: var(--ink);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-}
-
-mark.jd-hit {
-    border-radius: 0.6em 0.25em 0.7em 0.3em;
-    background:
-        linear-gradient(100deg,
-            rgba(var(--highlighter-rgb), 0) 1%,
-            rgba(var(--highlighter-rgb), 0.9) 4%,
-            rgba(var(--highlighter-rgb), 0.75) 60%,
-            rgba(var(--highlighter-rgb), 0.9) 95%,
-            rgba(var(--highlighter-rgb), 0) 99%);
-}
-
-mark.jd-miss {
-    background: none;
-    text-decoration: underline;
-    text-decoration-color: var(--red-pen);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.22em;
-}
-
-.heatmap-legend {
-    color: var(--muted);
-}
-
-/* --- Cover letter: a typed letter on paper ------------------------------- */
-
-.cover-letter-output {
-    display: block;
-    width: 100%;
-    min-height: 32rem;
-    field-sizing: content;
-    padding: 4rem 4.5rem;
-    font-family: var(--font-serif);
-    font-size: 0.95rem;
-    line-height: 1.85;
-    color: var(--ink);
-    resize: none;
-    overflow: hidden;
-}
-
-.cover-letter-output:focus {
-    outline: none;
-    border-color: var(--muted);
-}
-
-@media (max-width: 575.98px) {
-    .cover-letter-output {
-        padding: 2rem 1.4rem;
-        font-size: 0.9rem;
-        overflow: auto;
-    }
-}
-
-/* --- History --------------------------------------------------------------- */
-
-.history-group-card {
-    overflow: hidden;
-}
-
-.history-group-toggle {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    color: var(--ink);
-    font-weight: 400;
-    gap: 1rem;
-}
-
-.history-group-toggle:hover,
-.history-group-toggle:focus-visible {
-    background-color: rgba(var(--desk-rgb), 0.6);
-    color: var(--ink);
-}
-
-.history-group-toggle > .fw-semibold {
-    font-family: var(--font-serif);
-    font-weight: 700 !important;
-}
-
-.history-group-caret {
-    display: inline-block;
-    color: var(--muted);
-    transition: transform 0.2s ease;
-}
-
-.history-group-toggle[aria-expanded="true"] .history-group-caret {
-    transform: rotate(180deg);
-}
-
-.tag {
-    display: inline-block;
-    padding: 0.1rem 0.5rem;
-    border: 1px solid var(--rules);
-    border-radius: 2px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    white-space: nowrap;
-}
-
-.best-tag {
-    font-size: 0.78rem;
-    font-weight: 600;
-}
-
-.table {
-    --bs-table-bg: transparent;
-    --bs-table-color: var(--ink);
-    --bs-table-border-color: var(--rules);
-    --bs-table-hover-bg: rgba(var(--desk-rgb), 0.6);
-    --bs-table-hover-color: var(--ink);
-    font-size: 0.92rem;
-}
-
-.table thead th {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.history-row {
-    cursor: pointer;
-}
-
-.history-row > td {
-    white-space: nowrap;
-}
-
-.best-version-row > td {
-    box-shadow: inset 0 0 0 9999px rgba(var(--highlighter-rgb), 0.14) !important;
-}
-
-/* Inline editing of company / job title */
-.editable-cell {
-    position: relative;
-    white-space: nowrap;
-    cursor: default;
-}
-
-.editable-display.needs-attention {
-    font-style: italic;
-    color: var(--red-pen);
-    text-decoration: underline dashed var(--red-pen) 1px;
-    text-underline-offset: 0.25em;
-}
-
-.edit-icon-btn {
-    background: none;
-    border: none;
-    padding: 0 0.35rem;
-    margin-left: 0.15rem;
-    font-size: 0.85rem;
-    line-height: 1;
-    color: var(--muted);
-    opacity: 0;
-    cursor: pointer;
-    transition: opacity 0.15s ease;
-}
-
-.editable-cell:hover .edit-icon-btn,
-.editable-cell:focus-within .edit-icon-btn,
-.edit-icon-btn:focus-visible {
-    opacity: 1;
-}
-
-.editable-cell.is-editing .edit-icon-btn {
-    visibility: hidden;
-}
-
-.editable-cell.is-editing .editable-display {
-    display: none;
-}
-
-.editable-input {
-    display: inline-block;
-    width: 11rem;
-    max-width: 100%;
-}
-
-.save-checkmark {
-    display: inline-block;
-    margin-left: 0.35rem;
-    color: var(--match-green);
-    font-weight: 700;
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.save-checkmark.show {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.editable-cell.edit-error .editable-input {
-    border-color: var(--red-pen) !important;
-    box-shadow: 0 0 0 0.15rem rgba(var(--red-pen-rgb), 0.2);
-}
-
-/* --- 404: a crumpled sheet ------------------------------------------------- */
-
-.crumpled {
-    max-width: 30rem;
-    margin-top: 2rem;
-    padding: 3rem 2.5rem;
-    text-align: center;
-    transform: rotate(-2deg);
-    clip-path: polygon(1% 3%, 22% 0, 48% 2%, 74% 0, 99% 2%, 100% 30%, 98% 55%, 100% 82%, 98% 99%, 70% 97%, 45% 100%, 20% 98%, 0 100%, 2% 70%, 0 42%);
-    background-color: var(--paper);
-    background-image:
-        linear-gradient(118deg, transparent 38%, rgba(var(--ink-rgb), 0.05) 39%, transparent 41%),
-        linear-gradient(62deg, transparent 55%, rgba(var(--ink-rgb), 0.06) 56%, transparent 58%),
-        linear-gradient(160deg, transparent 20%, rgba(var(--ink-rgb), 0.04) 21%, transparent 24%),
-        linear-gradient(20deg, transparent 72%, rgba(var(--ink-rgb), 0.05) 73%, transparent 75%),
-        linear-gradient(95deg, rgba(var(--desk-rgb), 0.5) 0%, transparent 30%, rgba(var(--desk-rgb), 0.45) 65%, transparent 100%),
-        linear-gradient(200deg, rgba(var(--desk-rgb), 0.55) 0%, transparent 40%, rgba(var(--desk-rgb), 0.4) 80%);
-    border: none;
-    box-shadow: none;
-}
-
-/* Shadow lives on a wrapper: clip-path would cut it off the sheet itself */
-.crumpled-shadow {
-    filter: drop-shadow(0 6px 14px rgba(var(--ink-rgb), 0.12));
 }
