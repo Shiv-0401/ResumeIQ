@@ -295,3 +295,108 @@ a:hover {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* --- Page intro (text set directly on the desk) ------------------------- */
+
+.page-intro {
+    max-width: 46rem;
+    padding-top: 3.5rem;
+    padding-bottom: 2rem;
+    text-align: center;
+}
+
+.page-intro h1 {
+    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 0.9rem;
+}
+
+.lead-muted {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 36rem;
+    margin: 0 auto;
+}
+
+/* --- Upload: a sheet with a paper tray ---------------------------------- */
+
+.sheet-form {
+    padding: 2.5rem 2.75rem;
+}
+
+@media (max-width: 575.98px) {
+    .sheet-form {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+.upload-dropzone {
+    position: relative;
+    padding: 2rem 1.25rem 2.25rem;
+    text-align: center;
+    cursor: pointer;
+    background-color: var(--desk);
+    border: 1.5px dashed var(--muted);
+    border-radius: 3px 3px 10px 10px;
+    box-shadow: inset 0 3px 6px rgba(var(--ink-rgb), 0.07);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* The tray's front lip */
+.upload-dropzone::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0.6rem;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--rules);
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus-visible,
+.upload-dropzone.dragover {
+    background-color: var(--paper);
+    border-color: var(--ink);
+    border-style: solid;
+    outline: none;
+}
+
+.upload-dropzone .upload-icon {
+    display: block;
+    width: 1.75rem;
+    height: 2.2rem;
+    margin: 0 auto 0.6rem;
+    color: var(--ink);
+    font-size: 1.6rem;
+    line-height: 2.2rem;
+}
+
+/* --- Small notes under the upload sheet --------------------------------- */
+
+.feature-notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.feature-notes dt {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    color: var(--ink);
+}
+
+.feature-notes dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+@media (max-width: 575.98px) {
+    .feature-notes {
+        grid-template-columns: 1fr;
+    }
+}
