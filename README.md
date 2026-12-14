@@ -7,25 +7,29 @@ with a list of missing skills/keywords the candidate should address.
 
 ## Design
 
-ResumeIQ looks like a paper resume a recruiter has marked up on their
-desk: cream sheets, navy ink and serif headings. The score is circled in
-red pen, gaps are underlined in red with a handwritten "missing!" in the
-margin, and matched keywords get a yellow highlighter stroke. Accents are
-kept to those marks so the page stays calm, and every red or green signal
-also carries a word (Strong, Fair, Low) or a distinct mark shape, so it
-reads without color.
+ResumeIQ is a recruiter's desk seen from above: a dark slate desk with a
+single bright resume sheet on it, marked up in red pen and yellow
+highlighter, with a manila folder for the scores and sticky notes for the
+gaps. Only the resume and the cover letter are white paper, so the eye goes
+straight to them, and every red or green signal also carries an arrow and a
+word (Strong, Fair, Low) or a different mark shape, so it reads without
+color.
 
 | Upload | Results |
 | --- | --- |
-| ![Upload page](docs/screenshots/home.png) | ![Results page, strong match](docs/screenshots/results.png) |
+| ![Upload page: a manila folder with a clipped job posting](docs/screenshots/home.png) | ![Results page, strong match](docs/screenshots/results.png) |
 
-| Gaps marked up | Cover letter |
+| Gaps on sticky notes | Cover letter |
 | --- | --- |
-| ![Results page with missing skills](docs/screenshots/results-gaps.png) | ![Cover letter page](docs/screenshots/cover-letter.png) |
+| ![Results page with missing skills on sticky notes](docs/screenshots/results-gaps.png) | ![Cover letter typed on white paper](docs/screenshots/cover-letter.png) |
 
-| History | Not found | Phone (375px) |
+| History | Not found |
+| --- | --- |
+| ![History as manila folder tabs](docs/screenshots/history.png) | ![404: an empty desk with one sticky note](docs/screenshots/404.png) |
+
+| Phone (375px): upload | Phone: results | Phone: history |
 | --- | --- | --- |
-| ![History page](docs/screenshots/history.png) | ![404 page](docs/screenshots/404.png) | ![Upload on a phone](docs/screenshots/home-mobile.png) ![Results on a phone](docs/screenshots/results-mobile.png) |
+| ![Upload on a phone](docs/screenshots/home-mobile.png) | ![Results on a phone](docs/screenshots/results-mobile.png) | ![History on a phone](docs/screenshots/history-mobile.png) |
 
 ## How it works
 
