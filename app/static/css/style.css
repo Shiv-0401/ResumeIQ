@@ -544,3 +544,422 @@ a {
         gap: 1rem;
     }
 }
+
+/* --- Results: the resume sheet on the desk ------------------------------- */
+
+.version-note {
+    font-size: 0.92rem;
+}
+
+.version-note a {
+    margin-left: 0.5rem;
+}
+
+.pending-role-card {
+    padding: 1.75rem 2rem;
+}
+
+.desk-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 2.5rem;
+    align-items: start;
+    margin-bottom: 3rem;
+}
+
+/* The single bright sheet, set down slightly crooked */
+.resume-sheet {
+    transform: rotate(0.5deg);
+    transform-origin: top center;
+}
+
+.sheet > .sheet-section,
+.resume-sheet > .graded-header,
+.resume-sheet > .graded-summary {
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+.sheet > .sheet-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--rule);
+}
+
+.graded-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-top: 2.75rem;
+}
+
+.results-for-line {
+    font-size: clamp(1.4rem, 3.4vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+}
+
+.results-for-line .at {
+    font-weight: 400;
+    font-style: italic;
+}
+
+.pending-field-placeholder {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 1.15em;
+    color: var(--red-pen);
+}
+
+.graded-summary {
+    padding-bottom: 1.75rem;
+    margin: 0;
+}
+
+.graded-summary .verdict {
+    margin-right: 0.4rem;
+}
+
+/* Overall score, circled in red pen in the top corner */
+.score-mark {
+    position: relative;
+    flex: 0 0 auto;
+    width: 10.5rem;
+    height: 8.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: -1rem -1.25rem 0 0;
+}
+
+.score-circle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.score-circle path {
+    fill: none;
+    stroke: var(--red-pen);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pen-draw 0.9s 0.2s ease-out forwards;
+}
+
+@keyframes pen-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.score-number {
+    position: relative;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 2.7rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.score-out-of {
+    position: relative;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    color: var(--desk);
+}
+
+.section-title {
+    font-size: 1.2rem;
+    margin-bottom: 1.1rem;
+}
+
+.section-title .count {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.subsection-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 1.5rem 0 0.6rem;
+}
+
+/* Short handwritten red-pen note beside a heading */
+.pen-note {
+    display: inline-block;
+    margin-left: 0.6rem;
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--red-pen);
+    transform: rotate(-4deg);
+}
+
+/* --- Results: around the sheet ------------------------------------------- */
+
+.desk-side > .folder:first-child {
+    margin-top: 1.9rem;
+}
+
+.desk-side > * + * {
+    margin-top: 2.5rem;
+}
+
+.desk-side > .folder + .folder,
+.missing-notes + .folder {
+    margin-top: 3.75rem;
+}
+
+.desk-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--desk-muted);
+    margin-bottom: 0.9rem;
+}
+
+/* Sub-score rows on the folder tab */
+.score-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+        "label value verdict"
+        "bar bar bar";
+    align-items: baseline;
+    gap: 0.3rem 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.92rem;
+}
+
+.score-row + .score-row {
+    border-top: 1px solid var(--rule);
+}
+
+.score-row-label { grid-area: label; }
+.score-row-verdict { grid-area: verdict; min-width: 4.6rem; }
+
+.score-row-value {
+    grid-area: value;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.tally-bar {
+    grid-area: bar;
+    display: block;
+    height: 5px;
+    background-color: rgba(var(--folder-text-rgb), 0.18);
+    border-radius: 3px;
+}
+
+.tally-bar > span {
+    display: block;
+    height: 100%;
+    background-color: var(--folder-text);
+    border-radius: 3px;
+}
+
+.ats-total {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.ats-total .out-of {
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.ats-total .verdict {
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+/* Missing skills: sticky notes stuck over the sheet's right edge */
+.sticky-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sticky-stack .sticky-note,
+.missing-notes > .sticky-note {
+    font-size: 1.45rem;
+    padding: 0.9rem 0.85rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.sticky-stack .sticky-note:nth-child(3n+2) { transform: rotate(1.8deg); }
+.sticky-stack .sticky-note:nth-child(3n) { transform: rotate(-0.4deg); }
+
+@media (min-width: 992px) {
+    .missing-notes {
+        position: relative;
+        z-index: 1;
+        margin-left: -3.25rem;
+    }
+}
+
+/* --- Lists ---------------------------------------------------------------- */
+
+.requirement-list,
+.change-list {
+    padding-left: 1.4rem;
+}
+
+.requirement-list li,
+.change-list li {
+    margin-bottom: 0.6rem;
+    padding-left: 0.25rem;
+}
+
+.change-list li::marker {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--red-pen);
+}
+
+.dash-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.dash-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: 0.35rem;
+}
+
+.dash-list li::before {
+    content: "\2013";
+    position: absolute;
+    left: 0;
+}
+
+.resource-link {
+    margin-left: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* --- Matched skills: yellow highlighter with uneven ends ----------------- */
+
+.inline-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hl {
+    padding: 0.05em 0.4em;
+    margin: 0 -0.1em;
+    border-radius: 0.8em 0.3em 0.9em 0.35em;
+    background:
+        linear-gradient(104deg,
+            rgba(var(--highlighter-rgb), 0) 0.9%,
+            rgba(var(--highlighter-rgb), 1) 2.4%,
+            rgba(var(--highlighter-rgb), 0.85) 5.8%,
+            rgba(var(--highlighter-rgb), 0.95) 50%,
+            rgba(var(--highlighter-rgb), 0.8) 93%,
+            rgba(var(--highlighter-rgb), 1) 96%,
+            rgba(var(--highlighter-rgb), 0) 98%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: var(--ink);
+}
+
+.inline-list li:nth-child(even) .hl {
+    border-radius: 0.3em 0.9em 0.4em 0.8em;
+}
+
+.other-skills {
+    font-size: 0.92rem;
+    color: var(--desk);
+}
+
+/* --- Interview prep folder ------------------------------------------------ */
+
+.interview-folder {
+    padding: 2rem 2.25rem;
+}
+
+.interview-question + .interview-question {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.interview-q {
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.interview-answer {
+    padding-left: 1rem;
+    border-left: 3px solid var(--folder-text);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.interview-answer-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 991.98px) {
+    .desk-spread {
+        grid-template-columns: 1fr;
+    }
+
+    .sticky-stack {
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sheet > .sheet-section,
+    .resume-sheet > .graded-header,
+    .resume-sheet > .graded-summary {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .pending-role-card,
+    .interview-folder {
+        padding: 1.5rem 1.1rem;
+    }
+
+    .graded-header {
+        flex-direction: column-reverse;
+        padding-top: 1.5rem;
+    }
+
+    .score-mark {
+        align-self: flex-end;
+        margin: -0.25rem -0.25rem -0.75rem 0;
+    }
+
+    .resume-sheet {
+        transform: rotate(0.3deg);
+    }
+}
