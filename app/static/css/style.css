@@ -806,7 +806,9 @@ a {
 .sticky-stack .sticky-note:nth-child(3n) { transform: rotate(-0.4deg); }
 
 @media (min-width: 992px) {
-    .missing-notes {
+    /* Only the notes reach over the sheet; the label stays on the desk */
+    .missing-notes > .sticky-stack,
+    .missing-notes > .sticky-note {
         position: relative;
         z-index: 1;
         margin-left: -3.25rem;
