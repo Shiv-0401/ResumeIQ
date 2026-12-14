@@ -5,6 +5,28 @@ against a pasted job description and produces a match score breakdown —
 overall match, skills match, experience match, and keyword match — along
 with a list of missing skills/keywords the candidate should address.
 
+## Design
+
+ResumeIQ looks like a paper resume a recruiter has marked up on their
+desk: cream sheets, navy ink and serif headings. The score is circled in
+red pen, gaps are underlined in red with a handwritten "missing!" in the
+margin, and matched keywords get a yellow highlighter stroke. Accents are
+kept to those marks so the page stays calm, and every red or green signal
+also carries a word (Strong, Fair, Low) or a distinct mark shape, so it
+reads without color.
+
+| Upload | Results |
+| --- | --- |
+| ![Upload page](docs/screenshots/home.png) | ![Results page, strong match](docs/screenshots/results.png) |
+
+| Gaps marked up | Cover letter |
+| --- | --- |
+| ![Results page with missing skills](docs/screenshots/results-gaps.png) | ![Cover letter page](docs/screenshots/cover-letter.png) |
+
+| History | Not found | Phone (375px) |
+| --- | --- | --- |
+| ![History page](docs/screenshots/history.png) | ![404 page](docs/screenshots/404.png) | ![Upload on a phone](docs/screenshots/home-mobile.png) ![Results on a phone](docs/screenshots/results-mobile.png) |
+
 ## How it works
 
 1. **Parsing** (`src/parser.py`) — extracts plain text from an uploaded
