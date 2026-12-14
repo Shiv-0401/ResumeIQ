@@ -782,3 +782,60 @@ a:hover {
     text-transform: uppercase;
     color: var(--muted);
 }
+
+/* --- Keyword heatmap: the job description on lined paper ---------------- */
+
+.keyword-heatmap {
+    --line: 1.85rem;
+    white-space: pre-wrap;
+    line-height: var(--line);
+    max-height: 26rem;
+    overflow-y: auto;
+    padding: 0 1rem 0 1.25rem;
+    font-size: 0.92rem;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--line) - 1px),
+        var(--rules) calc(var(--line) - 1px),
+        var(--rules) var(--line)
+    );
+    background-attachment: local;
+    border-left: 1px solid rgba(var(--red-pen-rgb), 0.35);
+}
+
+.keyword-heatmap:focus-visible {
+    outline-offset: 4px;
+}
+
+mark.jd-hit,
+mark.jd-miss {
+    padding: 0 0.15em;
+    color: var(--ink);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+mark.jd-hit {
+    border-radius: 0.6em 0.25em 0.7em 0.3em;
+    background:
+        linear-gradient(100deg,
+            rgba(var(--highlighter-rgb), 0) 1%,
+            rgba(var(--highlighter-rgb), 0.9) 4%,
+            rgba(var(--highlighter-rgb), 0.75) 60%,
+            rgba(var(--highlighter-rgb), 0.9) 95%,
+            rgba(var(--highlighter-rgb), 0) 99%);
+}
+
+mark.jd-miss {
+    background: none;
+    text-decoration: underline;
+    text-decoration-color: var(--red-pen);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+}
+
+.heatmap-legend {
+    color: var(--muted);
+}
