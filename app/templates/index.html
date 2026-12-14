@@ -3,51 +3,48 @@
 {% block title %}ResumeIQ — Know exactly how your resume stacks up{% endblock %}
 
 {% block content %}
-<div class="hero text-center">
-    <div class="container">
-        <span class="badge rounded-pill text-bg-secondary mb-3 px-3 py-2">AI-powered resume screening</span>
-        <h1>Know exactly how your resume stacks up</h1>
-        <p class="lead text-muted fs-5">
-            Paste a job description, upload your resume, and get a precise match score
-            with a line-by-line plan for what to fix &mdash; in seconds.
-        </p>
-    </div>
+<div class="container page-intro">
+    <p class="eyebrow mb-2">Resume screening</p>
+    <h1>Know exactly how your resume stacks up</h1>
+    <p class="lead-muted">
+        Clip the job posting into the folder, drop your resume on top, and get it back
+        marked up: a match score, the gaps flagged, the matches highlighted.
+    </p>
 </div>
 
 <div class="container pb-5">
     <div class="row justify-content-center">
-        <div class="col-lg-7">
+        <div class="col-xl-10">
             {% if error %}
             <div class="alert alert-danger" role="alert">
                 {{ error }}
             </div>
             {% endif %}
 
-            <div class="card hero-card shadow-lg">
-                <div class="card-body p-4 p-md-5">
-                    <form id="analyze-form" action="/analyze" method="post" enctype="multipart/form-data">
-                        <div class="mb-3">
-                            <label for="job_description" class="form-label fw-semibold">
-                                Job Description
-                            </label>
+            <form id="analyze-form" action="/analyze" method="post" enctype="multipart/form-data">
+                <div class="folder intake-folder">
+                    <span class="folder-tab">New screening</span>
+
+                    <div class="intake-grid">
+                        <div class="posting">
+                            <span class="binder-clip" aria-hidden="true"></span>
+                            <label for="job_description" class="posting-label">Job posting</label>
                             <textarea
-                                class="form-control"
+                                class="posting-text"
                                 id="job_description"
                                 name="job_description"
-                                rows="10"
+                                rows="14"
                                 placeholder="Paste the full job description here..."
                                 required
                             ></textarea>
-                            <p class="form-text mb-0">
-                                We'll automatically detect the company name and job title from this text.
-                                If we can't confidently find one, we'll ask you to confirm it on the results page.
+                            <p class="posting-note mb-0">
+                                We'll detect the company name and job title from this text.
+                                If we can't find one, we'll ask you to confirm it on the results page.
                             </p>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label fw-semibold">
-                                Resume (PDF or TXT)
-                            </label>
+                        <div class="intake-side">
+                            <label class="form-label" for="resume">Resume (PDF or TXT)</label>
                             <div
                                 id="upload-dropzone"
                                 class="upload-dropzone"
@@ -56,9 +53,12 @@
                                 aria-label="Upload resume by clicking or dragging a file here"
                             >
                                 <div id="upload-dropzone-content">
-                                    <div class="upload-icon">&#8593;</div>
-                                    <p class="mb-1 fw-semibold">Drag &amp; drop your resume here</p>
-                                    <p class="text-muted small mb-0">or click to browse (.pdf, .txt)</p>
+                                    <svg class="upload-icon" viewBox="0 0 32 40" aria-hidden="true">
+                                        <path d="M3 1h18l8 8v30H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                        <path d="M21 1v8h8M8 18h16M8 23h16M8 28h10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <p class="mb-1 fw-semibold">Drop resume here</p>
+                                    <p class="small mb-0">or click to browse (.pdf, .txt)</p>
                                 </div>
                                 <input
                                     class="visually-hidden"
@@ -69,51 +69,51 @@
                                     required
                                 >
                             </div>
-                        </div>
 
-                        <div class="form-check mb-4">
-                            <input
-                                class="form-check-input"
-                                type="checkbox"
-                                id="generate_cover_letter"
-                                name="generate_cover_letter"
-                            >
-                            <label class="form-check-label" for="generate_cover_letter">
-                                Also generate a cover letter after analysis
-                            </label>
-                        </div>
+                            <div class="form-check my-4">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="generate_cover_letter"
+                                    name="generate_cover_letter"
+                                >
+                                <label class="form-check-label" for="generate_cover_letter">
+                                    Also generate a cover letter after analysis
+                                </label>
+                            </div>
 
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg fw-semibold">
-                                Analyze Match
-                            </button>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    Analyze match
+                                </button>
+                            </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
-            </div>
+            </form>
 
-            <div class="row text-center text-muted small mt-4 g-3">
-                <div class="col-4">
-                    <div class="fw-semibold text-body">Score breakdown</div>
-                    Skills, experience, keywords &amp; education
+            <dl class="desk-notes">
+                <div class="sticky-note">
+                    <dt class="hand">Score breakdown</dt>
+                    <dd>Skills, experience, keywords and education</dd>
                 </div>
-                <div class="col-4">
-                    <div class="fw-semibold text-body">What to change</div>
-                    Section-by-section, precise fixes
+                <div class="sticky-note">
+                    <dt class="hand">What to change</dt>
+                    <dd>Section-by-section, precise fixes</dd>
                 </div>
-                <div class="col-4">
-                    <div class="fw-semibold text-body">History</div>
-                    Every run saved &amp; searchable
+                <div class="sticky-note">
+                    <dt class="hand">History</dt>
+                    <dd>Every run filed and comparable</dd>
                 </div>
-            </div>
+            </dl>
         </div>
     </div>
 </div>
 
 <div id="loading-overlay" class="loading-overlay d-none" role="status" aria-live="polite">
-    <div class="spinner-border" style="width: 3rem; height: 3rem; color: inherit;" aria-hidden="true"></div>
-    <div class="fs-5 fw-semibold">Analyzing your resume&hellip;</div>
-    <div class="text-muted small">Extracting skills, scoring the match, and building your gap analysis.</div>
+    <div class="spinner-border" aria-hidden="true"></div>
+    <div class="fs-5 fw-semibold">Reading your resume&hellip;</div>
+    <div class="small">Extracting skills, scoring the match, and marking up the gaps.</div>
 </div>
 {% endblock %}
 

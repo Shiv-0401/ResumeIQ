@@ -3,45 +3,60 @@
 {% block title %}ResumeIQ — Cover Letter Generator{% endblock %}
 
 {% block content %}
-<div class="hero text-center" style="padding: 3.5rem 0 2rem;">
-    <div class="container">
-        <span class="badge rounded-pill text-bg-secondary mb-3 px-3 py-2">Template-based &mdash; no API key needed</span>
-        <h1 style="font-size: clamp(2rem, 3.5vw, 2.75rem);">Generate a tailored cover letter</h1>
-        <p class="lead text-muted fs-6">
-            Paste the job description and upload your resume &mdash; we'll pull your matching
-            skills and experience straight from your resume into a ready-to-copy letter.
-        </p>
-    </div>
+<div class="container page-intro">
+    <p class="eyebrow mb-2">Template-based &middot; no API key needed</p>
+    <h1>Generate a tailored cover letter</h1>
+    <p class="lead-muted">
+        Clip in the job posting and drop your resume. We'll pull your matching
+        skills and experience straight from your resume into a ready-to-copy letter.
+    </p>
 </div>
 
 <div class="container pb-5">
     <div class="row justify-content-center">
-        <div class="col-lg-7">
+        <div class="col-xl-10">
             {% if error %}
             <div class="alert alert-danger" role="alert">{{ error }}</div>
             {% endif %}
 
-            <div class="card hero-card shadow-lg mb-4">
-                <div class="card-body p-4 p-md-5">
-                    <form id="analyze-form" action="/cover-letter" method="post" enctype="multipart/form-data">
-                        <div class="mb-3">
-                            <label for="job_description" class="form-label fw-semibold">
-                                Job Description
-                            </label>
+            {% if cover_letter %}
+            <div class="letter-wrap mb-5">
+                <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+                    <h2 class="h4 mb-0">Your cover letter</h2>
+                    <button type="button" id="copy-letter-btn" class="btn btn-sm btn-outline-secondary">
+                        Copy to clipboard
+                    </button>
+                </div>
+                <textarea
+                    id="cover-letter-text"
+                    class="cover-letter-output sheet"
+                    rows="18"
+                    readonly
+                    aria-label="Generated cover letter"
+                >{{ cover_letter }}</textarea>
+            </div>
+            {% endif %}
+
+            <form id="analyze-form" action="/cover-letter" method="post" enctype="multipart/form-data">
+                <div class="folder intake-folder">
+                    <span class="folder-tab">{% if cover_letter %}Write another{% else %}New letter{% endif %}</span>
+
+                    <div class="intake-grid">
+                        <div class="posting">
+                            <span class="binder-clip" aria-hidden="true"></span>
+                            <label for="job_description" class="posting-label">Job posting</label>
                             <textarea
-                                class="form-control"
+                                class="posting-text"
                                 id="job_description"
                                 name="job_description"
-                                rows="8"
+                                rows="12"
                                 placeholder="Paste the full job description here..."
                                 required
                             >{{ job_description or "" }}</textarea>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label fw-semibold">
-                                Resume (PDF or TXT)
-                            </label>
+                        <div class="intake-side">
+                            <label class="form-label" for="resume">Resume (PDF or TXT)</label>
                             <div
                                 id="upload-dropzone"
                                 class="upload-dropzone"
@@ -50,9 +65,12 @@
                                 aria-label="Upload resume by clicking or dragging a file here"
                             >
                                 <div id="upload-dropzone-content">
-                                    <div class="upload-icon">&#8593;</div>
-                                    <p class="mb-1 fw-semibold">Drag &amp; drop your resume here</p>
-                                    <p class="text-muted small mb-0">or click to browse (.pdf, .txt)</p>
+                                    <svg class="upload-icon" viewBox="0 0 32 40" aria-hidden="true">
+                                        <path d="M3 1h18l8 8v30H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                        <path d="M21 1v8h8M8 18h16M8 23h16M8 28h10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    <p class="mb-1 fw-semibold">Drop resume here</p>
+                                    <p class="small mb-0">or click to browse (.pdf, .txt)</p>
                                 </div>
                                 <input
                                     class="visually-hidden"
@@ -63,43 +81,24 @@
                                     required
                                 >
                             </div>
-                        </div>
 
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg fw-semibold">
-                                Generate Cover Letter
-                            </button>
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    Generate cover letter
+                                </button>
+                            </div>
                         </div>
-                    </form>
-                </div>
-            </div>
-
-            {% if cover_letter %}
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h4 class="fw-semibold mb-0">Your Cover Letter</h4>
-                        <button type="button" id="copy-letter-btn" class="btn btn-sm btn-outline-secondary">
-                            Copy to Clipboard
-                        </button>
                     </div>
-                    <textarea
-                        id="cover-letter-text"
-                        class="form-control cover-letter-output"
-                        rows="18"
-                        readonly
-                    >{{ cover_letter }}</textarea>
                 </div>
-            </div>
-            {% endif %}
+            </form>
         </div>
     </div>
 </div>
 
 <div id="loading-overlay" class="loading-overlay d-none" role="status" aria-live="polite">
-    <div class="spinner-border" style="width: 3rem; height: 3rem; color: inherit;" aria-hidden="true"></div>
+    <div class="spinner-border" aria-hidden="true"></div>
     <div class="fs-5 fw-semibold">Drafting your cover letter&hellip;</div>
-    <div class="text-muted small">Matching your experience to the job description.</div>
+    <div class="small">Matching your experience to the job description.</div>
 </div>
 {% endblock %}
 

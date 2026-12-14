@@ -1,393 +1,335 @@
 {% extends "base.html" %}
+{% from "_marks.html" import verdict %}
 
 {% block title %}ResumeIQ — Results{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="text-center mb-4">
-        <h1 class="fw-bold">Match Report</h1>
-        <p class="results-for-line mb-1">
-            Results for:
-            {% if job_title %}{{ job_title }}{% else %}<span class="pending-field-placeholder">Job Title</span>{% endif %}
-            at
-            {% if company %}{{ company }}{% else %}<span class="pending-field-placeholder">Company</span>{% endif %}
-        </p>
-        <p class="text-muted mb-0">
-            For <strong>{{ resume_filename }}</strong>
-            {% if from_history and created_at %}
-            <span class="text-muted small">&middot; analyzed {{ created_at }} UTC</span>
+<div class="container py-4 py-md-5">
+
+    {% if pending_fields %}
+    <div class="folder mb-5 pending-role-card">
+        <span class="folder-tab">Confirm before filing</span>
+        <h2 class="h5 mb-1">
+            Almost done &mdash; confirm the
+            {% if 'company' in pending_fields and 'job_title' in pending_fields %}
+            company and job title
+            {% elif 'company' in pending_fields %}
+            company
+            {% else %}
+            job title
             {% endif %}
+        </h2>
+        <p class="small mb-3">
+            We couldn't confidently detect the
+            {% if 'company' in pending_fields and 'job_title' in pending_fields %}
+            company name or job title
+            {% elif 'company' in pending_fields %}
+            company name
+            {% else %}
+            job title
+            {% endif %}
+            from this job description. This analysis won't be saved to your history until it's confirmed.
         </p>
+        <form action="/analyze/confirm-role" method="post" class="row g-3 align-items-end">
+            <textarea class="d-none" name="resume_text">{{ resume_text }}</textarea>
+            <textarea class="d-none" name="job_description">{{ job_description }}</textarea>
+            <input type="hidden" name="resume_filename" value="{{ resume_filename }}">
+            {% if also_cover_letter %}<input type="hidden" name="generate_cover_letter" value="on">{% endif %}
+
+            {% if company %}
+            <input type="hidden" name="company" value="{{ company }}">
+            {% else %}
+            <div class="col-sm-4">
+                <label for="confirm_company" class="form-label small">Company</label>
+                <input
+                    class="form-control"
+                    type="text"
+                    id="confirm_company"
+                    name="company"
+                    placeholder="e.g. Northwind Labs"
+                    required
+                >
+            </div>
+            {% endif %}
+
+            {% if job_title %}
+            <input type="hidden" name="job_title" value="{{ job_title }}">
+            {% else %}
+            <div class="col-sm-4">
+                <label for="confirm_job_title" class="form-label small">Job title</label>
+                <input
+                    class="form-control"
+                    type="text"
+                    id="confirm_job_title"
+                    name="job_title"
+                    placeholder="e.g. Data Science Intern"
+                    required
+                >
+            </div>
+            {% endif %}
+
+            <div class="col-sm-4 col-12">
+                <button type="submit" class="btn btn-primary w-100">Save to history</button>
+            </div>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if version_count and version_count > 1 %}
+    <p class="version-note mb-3">
+        <strong>Version {{ version }} of {{ version_count }}</strong> for {{ job_title }} at {{ company }}.
+        <a href="/history#role-{{ role_key }}">Compare versions</a>
+    </p>
+    {% endif %}
+
+    {% set matched_skills = jd_skills | select('in', resume_skills) | list %}
+    {% set other_skills = resume_skills | reject('in', jd_skills) | list %}
+
+    <div class="desk-spread">
+
+        <!-- The resume sheet, marked up -->
+        <article class="sheet resume-sheet">
+            <header class="graded-header">
+                <div class="graded-title">
+                    <p class="eyebrow mb-2">Match report</p>
+                    <h1 class="results-for-line">
+                        {% if job_title %}{{ job_title }}{% else %}<span class="pending-field-placeholder">job title?</span>{% endif %}
+                        <span class="at">at</span>
+                        {% if company %}{{ company }}{% else %}<span class="pending-field-placeholder">company?</span>{% endif %}
+                    </h1>
+                    <p class="text-muted small mb-0">
+                        {{ resume_filename }}
+                        {% if from_history and created_at %}&middot; analyzed {{ created_at }} UTC{% endif %}
+                    </p>
+                </div>
+
+                <div class="score-mark" role="img" aria-label="Overall match score: {{ results.overall_score }} out of 100">
+                    <svg class="score-circle" viewBox="0 0 200 160" aria-hidden="true">
+                        <path
+                            pathLength="1"
+                            d="M150 30 C118 10 52 14 28 50 C6 86 38 140 100 143 C160 146 190 110 180 68 C172 36 140 20 92 24"
+                        />
+                    </svg>
+                    <span class="score-number" aria-hidden="true">{{ results.overall_score }}</span>
+                    <span class="score-out-of" aria-hidden="true">out of 100</span>
+                </div>
+            </header>
+
+            <p class="graded-summary">
+                {{ verdict(results.overall_score) }}
+                {% if results.overall_score >= 75 %}
+                This resume aligns well with the job description.
+                {% elif results.overall_score >= 50 %}
+                A partial match: a few targeted edits could meaningfully improve it.
+                {% else %}
+                Significant gaps between this resume and the job description.
+                {% endif %}
+            </p>
+
+            <section class="sheet-section">
+                <h2 class="section-title">Matched skills <span class="count">({{ matched_skills | length }})</span></h2>
+                {% if matched_skills %}
+                <ul class="inline-list">
+                    {% for skill in matched_skills %}
+                    <li><span class="hl">{{ skill }}</span></li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted small mb-0">No job description skills found in this resume yet.</p>
+                {% endif %}
+
+                {% if other_skills %}
+                <h3 class="subsection-title">Also in your resume</h3>
+                <p class="other-skills mb-0">{{ other_skills | join(' · ') }}</p>
+                {% endif %}
+            </section>
+
+            <section class="sheet-section">
+                <h2 class="section-title">Keyword heatmap</h2>
+                <p class="text-muted small mb-2">
+                    The job description, marked up: skills your resume covers are highlighted,
+                    skills it's missing are underlined in red pen.
+                </p>
+                <p class="heatmap-legend small mb-3">
+                    <span class="me-3"><mark class="jd-hit">matched</mark> {{ matched_count }}</span>
+                    <span><mark class="jd-miss">missing</mark> {{ missing_count }}</span>
+                </p>
+                <div class="keyword-heatmap" tabindex="0" aria-label="Job description with matched and missing skills marked">{{ keyword_heatmap | safe }}</div>
+            </section>
+
+            <section class="sheet-section">
+                <h2 class="section-title">What to change <span class="pen-note" aria-hidden="true">fix these</span></h2>
+                <p class="text-muted small mb-3">
+                    Specific, section-level edits to close the gaps. Missing skills link
+                    to a free resource to learn them.
+                </p>
+                <ol class="change-list mb-0">
+                    {% for suggestion in gap_suggestions %}
+                    <li>
+                        {{ suggestion.text }}
+                        {% if suggestion.resource %}
+                        <a
+                            href="{{ suggestion.resource.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="resource-link"
+                        >{{ suggestion.resource.label }} &rarr;</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ol>
+            </section>
+        </article>
+
+        <!-- Around the sheet: folder tabs and sticky notes -->
+        <aside class="desk-side">
+            <section class="folder">
+                <span class="folder-tab">Score breakdown</span>
+                {% set categories = [
+                    ('Skills', results.skills_score),
+                    ('Experience', results.experience_score),
+                    ('Keywords', results.keyword_score),
+                    ('Education', results.education_score),
+                ] %}
+                {% for label, score in categories %}
+                <div class="score-row">
+                    <span class="score-row-label">{{ label }}</span>
+                    <span class="score-row-value">{{ score }}%</span>
+                    <span class="score-row-verdict">{{ verdict(score) }}</span>
+                    <span
+                        class="tally-bar"
+                        role="progressbar"
+                        aria-label="{{ label }} match"
+                        aria-valuenow="{{ score }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    ><span style="width: {{ score }}%;"></span></span>
+                </div>
+                {% endfor %}
+            </section>
+
+            <section class="missing-notes" aria-labelledby="missing-heading">
+                <h2 class="desk-label" id="missing-heading">Missing from resume ({{ results.missing_skills | length }})</h2>
+                {% if results.missing_skills %}
+                <ul class="sticky-stack">
+                    {% for skill in results.missing_skills %}
+                    <li class="sticky-note hand">{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="sticky-note hand mb-0">Nothing missing. Every listed skill is in the resume.</p>
+                {% endif %}
+            </section>
+
+            <section class="folder">
+                <span class="folder-tab">ATS check</span>
+                <p class="ats-total mb-1">
+                    {{ ats.score }}<span class="out-of"> / 100</span>
+                    {{ verdict(ats.score) }}
+                </p>
+                <p class="small mb-3">
+                    A separate simulation of how an applicant tracking system might filter this
+                    resume. It is independent of the match score.
+                </p>
+
+                {% set ats_categories = [
+                    ('Keyword density', ats.keyword_score, ats.keyword_max),
+                    ('Section labeling', ats.section_score, ats.section_max),
+                    ('Formatting', ats.formatting_score, ats.formatting_max),
+                    ('File type', ats.file_type_score, ats.file_type_max),
+                ] %}
+                {% for label, score, max_score in ats_categories %}
+                <div class="score-row">
+                    <span class="score-row-label">{{ label }}</span>
+                    <span class="score-row-value">{{ score }} / {{ max_score }}</span>
+                    <span
+                        class="tally-bar"
+                        role="progressbar"
+                        aria-label="{{ label }}"
+                        aria-valuenow="{{ score }}"
+                        aria-valuemin="0"
+                        aria-valuemax="{{ max_score }}"
+                    ><span style="width: {{ (score / max_score * 100) if max_score else 0 }}%;"></span></span>
+                </div>
+                {% endfor %}
+
+                {% if ats.warnings %}
+                <h3 class="subsection-title">Warnings</h3>
+                <ul class="dash-list small mb-0">
+                    {% for warning in ats.warnings %}
+                    <li>{{ warning }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </section>
+
+            <section class="folder">
+                <span class="folder-tab">Top requirements</span>
+                <ol class="requirement-list small mb-0">
+                    {% for requirement in key_requirements %}
+                    <li>{{ requirement }}</li>
+                    {% endfor %}
+                </ol>
+            </section>
+        </aside>
     </div>
 
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-
-            {% if pending_fields %}
-            <div class="card shadow-sm mb-4 pending-role-card">
-                <div class="card-body p-4">
-                    <h5 class="fw-semibold mb-1">
-                        Almost done &mdash; confirm the
-                        {% if 'company' in pending_fields and 'job_title' in pending_fields %}
-                        company and job title
-                        {% elif 'company' in pending_fields %}
-                        company
-                        {% else %}
-                        job title
-                        {% endif %}
-                    </h5>
-                    <p class="text-muted small mb-3">
-                        We couldn't confidently detect the
-                        {% if 'company' in pending_fields and 'job_title' in pending_fields %}
-                        company name or job title
-                        {% elif 'company' in pending_fields %}
-                        company name
-                        {% else %}
-                        job title
-                        {% endif %}
-                        from this job description. This analysis won't be saved to your history until it's confirmed.
-                    </p>
-                    <form action="/analyze/confirm-role" method="post" class="row g-3 align-items-end">
-                        <textarea class="d-none" name="resume_text">{{ resume_text }}</textarea>
-                        <textarea class="d-none" name="job_description">{{ job_description }}</textarea>
-                        <input type="hidden" name="resume_filename" value="{{ resume_filename }}">
-                        {% if also_cover_letter %}<input type="hidden" name="generate_cover_letter" value="on">{% endif %}
-
-                        {% if company %}
-                        <input type="hidden" name="company" value="{{ company }}">
-                        {% else %}
-                        <div class="col-sm-6">
-                            <label for="confirm_company" class="form-label fw-semibold small">Company</label>
-                            <input
-                                class="form-control"
-                                type="text"
-                                id="confirm_company"
-                                name="company"
-                                placeholder="e.g. Google"
-                                required
-                            >
-                        </div>
-                        {% endif %}
-
-                        {% if job_title %}
-                        <input type="hidden" name="job_title" value="{{ job_title }}">
-                        {% else %}
-                        <div class="col-sm-6">
-                            <label for="confirm_job_title" class="form-label fw-semibold small">Job Title</label>
-                            <input
-                                class="form-control"
-                                type="text"
-                                id="confirm_job_title"
-                                name="job_title"
-                                placeholder="e.g. Data Science Intern"
-                                required
-                            >
-                        </div>
-                        {% endif %}
-
-                        <div class="col-sm-3 col-12">
-                            <button type="submit" class="btn btn-primary w-100">Save to History</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            {% endif %}
-
-            {% if version_count and version_count > 1 %}
-            <div class="alert version-banner d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4" role="alert">
-                <div>
-                    <strong>Version {{ version }} of {{ version_count }}</strong> for {{ job_title }} at {{ company }}.
-                </div>
-                <a href="/history#role-{{ role_key }}" class="btn btn-sm btn-outline-secondary">
-                    Compare Versions
-                </a>
-            </div>
-            {% endif %}
-
-            <!-- Top requirements -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-semibold mb-1">Top Requirements at a Glance</h4>
-                    <p class="text-muted small mb-3">
-                        The most critical requirements pulled from this job description.
-                    </p>
-                    <ol class="requirement-list mb-0">
-                        {% for requirement in key_requirements %}
-                        <li>{{ requirement }}</li>
-                        {% endfor %}
-                    </ol>
-                </div>
-            </div>
-
-            <!-- Overall score -->
-            <div class="card shadow-sm text-center mb-4">
-                <div class="card-body py-5">
-                    <h2 class="text-muted mb-3 h6 text-uppercase" style="letter-spacing: .08em;">
-                        Overall Match Score
-                    </h2>
-                    <div class="score-gauge-wrap">
-                        <svg
-                            id="score-gauge"
-                            class="score-gauge"
-                            viewBox="0 0 200 112"
-                            data-score="{{ results.overall_score }}"
-                            role="img"
-                            aria-label="Overall match score gauge: {{ results.overall_score }} percent"
-                        ></svg>
-                    </div>
-                    <div id="score-number" class="score-ring mt-n2">0%</div>
-                    <p class="text-muted mb-0 mt-2">
-                        {% if results.overall_score >= 75 %}
-                        Strong match &mdash; this resume aligns well with the job description.
-                        {% elif results.overall_score >= 50 %}
-                        Partial match &mdash; a few targeted edits could meaningfully improve this.
-                        {% else %}
-                        Weak match &mdash; significant gaps between this resume and the job description.
-                        {% endif %}
-                    </p>
-                </div>
-            </div>
-
-            <!-- Category breakdown -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-semibold mb-4">Score Breakdown</h4>
-
-                    {% set categories = [
-                        ('Skills Match', results.skills_score),
-                        ('Experience Match', results.experience_score),
-                        ('Keyword Match', results.keyword_score),
-                        ('Education Match', results.education_score),
-                    ] %}
-
-                    {% for label, score in categories %}
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between mb-1">
-                            <span>{{ label }}</span>
-                            <span class="fw-semibold
-                                {% if score >= 75 %}text-score-strong
-                                {% elif score >= 50 %}text-score-partial
-                                {% else %}text-score-weak{% endif %}">
-                                {{ score }}%
-                            </span>
-                        </div>
-                        <div class="progress" style="height: 10px;">
-                            <div
-                                class="progress-bar
-                                    {% if score >= 75 %}bg-score-strong
-                                    {% elif score >= 50 %}bg-score-partial
-                                    {% else %}bg-score-weak{% endif %}"
-                                role="progressbar"
-                                style="width: {{ score }}%;"
-                                aria-valuenow="{{ score }}"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                            ></div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <!-- ATS Score -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-semibold mb-1">ATS Compatibility Score</h4>
-                    <p class="text-muted small mb-3">
-                        A separate simulation of how an Applicant Tracking System might filter this
-                        resume &mdash; based on keyword density, section labeling, formatting, and file type.
-                        This is independent of the match score above.
-                    </p>
-
-                    <div class="score-ring mb-3
-                        {% if ats.score >= 75 %}text-score-strong
-                        {% elif ats.score >= 50 %}text-score-partial
-                        {% else %}text-score-weak{% endif %}"
-                        style="font-size: 2.75rem;">
-                        {{ ats.score }}<span class="fs-6 text-muted">/100</span>
-                    </div>
-
-                    {% set ats_categories = [
-                        ('Keyword Density', ats.keyword_score, ats.keyword_max),
-                        ('Section Labeling', ats.section_score, ats.section_max),
-                        ('Formatting', ats.formatting_score, ats.formatting_max),
-                        ('File Type', ats.file_type_score, ats.file_type_max),
-                    ] %}
-                    {% for label, score, max_score in ats_categories %}
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small mb-1">
-                            <span>{{ label }}</span>
-                            <span class="text-muted">{{ score }} / {{ max_score }}</span>
-                        </div>
-                        <div class="progress" style="height: 6px;">
-                            <div
-                                class="progress-bar bg-secondary"
-                                role="progressbar"
-                                style="width: {{ (score / max_score * 100) if max_score else 0 }}%;"
-                            ></div>
-                        </div>
-                    </div>
-                    {% endfor %}
-
-                    <h6 class="fw-semibold mt-4 mb-2">Warnings</h6>
-                    <ul class="gap-list list-unstyled mb-0">
-                        {% for warning in ats.warnings %}
-                        <li>{{ warning }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            </div>
-
-            <!-- What To Change -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-semibold mb-1">What To Change</h4>
-                    <p class="text-muted small mb-3">
-                        Specific, section-level edits to close the gaps above &mdash;
-                        not just "add more skills." Missing skills link to a free resource to learn them.
-                    </p>
-                    <ol class="gap-list list-unstyled mb-0">
-                        {% for suggestion in gap_suggestions %}
-                        <li>
-                            {{ suggestion.text }}
-                            {% if suggestion.resource %}
-                            <a
-                                href="{{ suggestion.resource.url }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="resource-link ms-1"
-                            >&#8594; {{ suggestion.resource.label }}</a>
-                            {% endif %}
-                        </li>
-                        {% endfor %}
-                    </ol>
-                </div>
-            </div>
-
-            <!-- Matched skills detail -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-semibold mb-3">Detected Skills</h4>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <h6 class="text-muted">In Resume</h6>
-                            {% if resume_skills %}
-                            {% for skill in resume_skills %}
-                            <span class="badge bg-primary me-1 mb-1">{{ skill }}</span>
-                            {% endfor %}
-                            {% else %}
-                            <p class="text-muted small">None detected.</p>
-                            {% endif %}
-                        </div>
-                        <div class="col-md-6">
-                            <h6 class="text-muted">In Job Description</h6>
-                            {% if jd_skills %}
-                            {% for skill in jd_skills %}
-                            <span class="badge badge-gap me-1 mb-1">{{ skill }}</span>
-                            {% endfor %}
-                            {% else %}
-                            <p class="text-muted small">None detected.</p>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Keyword heatmap -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-semibold mb-1">Keyword Heatmap</h4>
-                    <p class="text-muted small mb-3">
-                        The job description, with skills your resume already covers in green
-                        and skills it's missing in red.
-                    </p>
-                    <div class="heatmap-legend small text-muted mb-3">
-                        <span class="me-3">
-                            <span class="legend-swatch legend-hit"></span>
-                            Matched ({{ matched_count }})
-                        </span>
-                        <span>
-                            <span class="legend-swatch legend-miss"></span>
-                            Missing ({{ missing_count }})
-                        </span>
-                    </div>
-                    <div class="keyword-heatmap">{{ keyword_heatmap | safe }}</div>
-                </div>
-            </div>
-
-            <!-- Interview question predictor -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-semibold mb-1">Likely Interview Questions</h4>
-                    <p class="text-muted small mb-3">
-                        Based on this job description and your resume, here's what to be ready to answer.
-                    </p>
-                    {% for iq in interview_questions %}
-                    <div class="interview-question mb-3 pb-3 border-bottom border-secondary-subtle">
-                        <div class="fw-semibold mb-2">{{ loop.index }}. {{ iq.question }}</div>
-                        <div class="interview-answer small mb-2">
-                            <span class="interview-answer-label">Suggested answer:</span>
-                            {{ iq.answer }}
-                        </div>
-                        <ul class="text-muted small mb-0 ps-3">
-                            {% for point in iq.talking_points %}
-                            <li>{{ point }}</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-
-            {% if cover_letter %}
-            <div class="card shadow-sm mb-4">
-                <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                        <div>
-                            <h4 class="fw-semibold mb-1">Your Cover Letter</h4>
-                            <p class="text-muted small mb-0">
-                                Generated automatically from this resume and job description.
-                            </p>
-                        </div>
-                        <button type="button" id="copy-letter-btn" class="btn btn-sm btn-outline-secondary">
-                            Copy to Clipboard
-                        </button>
-                    </div>
-                    <textarea
-                        id="cover-letter-text"
-                        class="form-control cover-letter-output"
-                        rows="16"
-                        readonly
-                    >{{ cover_letter }}</textarea>
-                </div>
-            </div>
-            {% endif %}
-
-            <div class="d-flex gap-2 flex-wrap">
-                <a href="/" class="btn btn-outline-secondary flex-fill">Analyze Another Resume</a>
-                <a href="/cover-letter" class="btn btn-outline-secondary flex-fill">Generate Cover Letter</a>
-                <a href="/history" class="btn btn-outline-secondary flex-fill">View History</a>
-            </div>
+    <!-- Interview prep, filed below the sheet -->
+    <section class="folder interview-folder">
+        <span class="folder-tab">Interview prep</span>
+        <h2 class="section-title">Likely interview questions</h2>
+        <p class="small mb-4">
+            Based on this job description and your resume, here's what to be ready to answer.
+        </p>
+        {% for iq in interview_questions %}
+        <div class="interview-question">
+            <p class="interview-q">
+                <span class="interview-num">{{ loop.index }}.</span> {{ iq.question }}
+            </p>
+            <p class="interview-answer">
+                <span class="interview-answer-label">Suggested answer</span>
+                {{ iq.answer }}
+            </p>
+            <ul class="dash-list small mb-0">
+                {% for point in iq.talking_points %}
+                <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
         </div>
+        {% endfor %}
+    </section>
+
+    {% if cover_letter %}
+    <div class="letter-wrap mt-5">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+            <div>
+                <h2 class="h4 mb-1">Your cover letter</h2>
+                <p class="text-muted small mb-0">Generated from this resume and job description.</p>
+            </div>
+            <button type="button" id="copy-letter-btn" class="btn btn-sm btn-outline-secondary">
+                Copy to clipboard
+            </button>
+        </div>
+        <textarea
+            id="cover-letter-text"
+            class="cover-letter-output sheet"
+            rows="16"
+            readonly
+            aria-label="Generated cover letter"
+        >{{ cover_letter }}</textarea>
+    </div>
+    {% endif %}
+
+    <div class="d-flex gap-2 flex-wrap mt-5">
+        <a href="/" class="btn btn-outline-secondary flex-fill">Analyze another resume</a>
+        <a href="/cover-letter" class="btn btn-outline-secondary flex-fill">Generate cover letter</a>
+        <a href="/history" class="btn btn-outline-secondary flex-fill">View history</a>
     </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/gauge.js') }}"></script>
 {% if cover_letter %}
 <script src="{{ url_for('static', filename='js/cover-letter.js') }}"></script>
-{% endif %}
-{% if results.overall_score >= 75 %}
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-<script>
-    (function () {
-        if (typeof confetti !== "function") return;
-        confetti({ particleCount: 120, spread: 80, origin: { y: 0.3 } });
-        setTimeout(function () {
-            confetti({ particleCount: 60, spread: 100, origin: { y: 0.2 } });
-        }, 300);
-    })();
-</script>
 {% endif %}
 {% endblock %}

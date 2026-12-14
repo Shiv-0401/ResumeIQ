@@ -3,7 +3,11 @@ heatmap.py
 
 Renders the raw job description text as safe HTML with matched and missing
 skill terms wrapped in <mark> tags, so the results page can show a
-keyword heatmap (green = found in resume, red = missing from resume).
+keyword heatmap. The look lives in app/static/css/style.css and runs
+from white to red pen: unmarked text stays plain on the white resume
+sheet, matched terms (jd-hit) get a yellow highlighter stroke, and missing
+terms (jd-miss) get a red-pen wash with a red underline. The two marks
+differ in shape as well as color, so they read apart without color.
 """
 
 import re

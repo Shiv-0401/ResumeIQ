@@ -5,6 +5,32 @@ against a pasted job description and produces a match score breakdown —
 overall match, skills match, experience match, and keyword match — along
 with a list of missing skills/keywords the candidate should address.
 
+## Design
+
+ResumeIQ is a recruiter's desk seen from above: a dark slate desk with a
+single bright resume sheet on it, marked up in red pen and yellow
+highlighter, with a manila folder for the scores and sticky notes for the
+gaps. Only the resume and the cover letter are white paper, so the eye goes
+straight to them, and every red or green signal also carries an arrow and a
+word (Strong, Fair, Low) or a different mark shape, so it reads without
+color.
+
+| Upload | Results |
+| --- | --- |
+| ![Upload page: a manila folder with a clipped job posting](docs/screenshots/home.png) | ![Results page, strong match](docs/screenshots/results.png) |
+
+| Gaps on sticky notes | Cover letter |
+| --- | --- |
+| ![Results page with missing skills on sticky notes](docs/screenshots/results-gaps.png) | ![Cover letter typed on white paper](docs/screenshots/cover-letter.png) |
+
+| History | Not found |
+| --- | --- |
+| ![History as manila folder tabs](docs/screenshots/history.png) | ![404: an empty desk with one sticky note](docs/screenshots/404.png) |
+
+| Phone (375px): upload | Phone: results | Phone: history |
+| --- | --- | --- |
+| ![Upload on a phone](docs/screenshots/home-mobile.png) | ![Results on a phone](docs/screenshots/results-mobile.png) | ![History on a phone](docs/screenshots/history-mobile.png) |
+
 ## How it works
 
 1. **Parsing** (`src/parser.py`) — extracts plain text from an uploaded
